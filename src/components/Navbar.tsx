@@ -1,31 +1,73 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <nav className="fixed top-0 w-full backdrop-blur-md bg-[#0f172a]/80 border-b border-gray-800 z-50">
-      <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
-        
+    <nav className="fixed top-0 w-full bg-[#0f172a]/90 backdrop-blur border-b border-gray-800 z-50">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+        {/* Logo */}
         <h1 className="text-lg font-bold text-white">
           Om.
         </h1>
 
-        <div className="space-x-6 hidden md:flex text-gray-400">
+        {/* Desktop Links */}
+        <div className="hidden md:flex space-x-6 text-gray-400">
           <Link href="#about" className="hover:text-cyan-400 transition">
             About
           </Link>
-
           <Link href="#projects" className="hover:text-cyan-400 transition">
             Projects
           </Link>
-
           <Link href="#contact" className="hover:text-cyan-400 transition">
             Contact
           </Link>
         </div>
 
+        {/* Hamburger Icon */}
+        <button
+          className="md:hidden text-gray-300"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={28} /> : <Menu size={28} />}
+        </button>
       </div>
+
+      {/* Mobile Menu */}
+      {open && (
+        <div className="md:hidden bg-[#0f172a] border-t border-gray-800 flex flex-col items-center py-6 space-y-4 text-gray-400">
+
+          <Link
+            href="#about"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition"
+          >
+            About
+          </Link>
+
+          <Link
+            href="#projects"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition"
+          >
+            Projects
+          </Link>
+
+          <Link
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition"
+          >
+            Contact
+          </Link>
+
+        </div>
+      )}
     </nav>
   );
 }

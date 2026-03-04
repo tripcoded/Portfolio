@@ -2,7 +2,7 @@ import { Github, Linkedin } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="min-h-screen flex flex-col justify-center px-6 md:px-20 bg-[#0f172a] text-white">
+    <section className="min-h-screen flex flex-col justify-center px-6 md:px-20 py-24 bg-[#0f172a] text-white">
 
       <h1 className="text-4xl md:text-6xl font-bold leading-tight max-w-3xl">
         Hi, I'm <span className="text-cyan-400">Om Abhishek Tripathi</span>
@@ -13,13 +13,23 @@ export default function Hero() {
         Machine Learning to create intelligent systems.
       </p>
 
-      <div className="mt-8 flex gap-4">
+      {/* Buttons */}
+
+      <div className="mt-8 flex flex-wrap gap-4">
 
         <a
           href="#projects"
           className="px-6 py-3 bg-cyan-500 text-black rounded-lg font-semibold hover:bg-cyan-400 transition"
         >
           View Projects
+        </a>
+
+        <a
+          href="/resume.pdf"
+          download
+          className="px-6 py-3 border border-gray-700 rounded-lg hover:border-cyan-400 transition"
+        >
+          Download Resume
         </a>
 
       </div>
@@ -43,24 +53,6 @@ export default function Hero() {
         >
           <Linkedin size={28} />
         </a>
-        <div className="mt-8 flex gap-4">
-
-  <a
-    href="#projects"
-    className="px-6 py-3 bg-cyan-500 text-black rounded-lg font-semibold hover:bg-cyan-400 transition"
-  >
-    View Projects
-  </a>
-
-  <a
-    href="/resume.pdf"
-    download
-    className="px-6 py-3 border border-gray-700 rounded-lg hover:border-cyan-400 transition"
-  >
-    Download Resume
-  </a>
-
-</div>
 
       </div>
 
