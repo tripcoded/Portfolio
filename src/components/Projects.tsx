@@ -28,6 +28,15 @@ const projects = [
     github: "https://github.com/tripcoded/EduGrow.git",
     demo: "https://edu-grow-zeta.vercel.app/",
   },
+  {
+    title: "StudyBuddy",
+    description:
+        "A collaborative study platform where students can find study partners, share resources, and stay productive together.",
+    tech: ["Next.js", "React", "Node.js"],
+    image: "/Studybuddy.png",
+    github: "https://github.com/tripcoded/Studybuddy",
+    demo: "https://studybuddy-black-seven.vercel.app/",
+},
 ];
 
 export default function Projects() {
