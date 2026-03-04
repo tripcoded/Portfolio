@@ -1,9 +1,11 @@
+import Reveal from "@/components/Reveal";
 export default function About() {
   return (
-    <section id="about" className="py-24 px-6 md:px-20 bg-[#0f172a] text-white">
-      
-      <h2 className="text-3xl md:text-4xl font-bold mb-8">
-        About Me
+    <Reveal>
+      <section id="about" className="py-24 px-6 md:px-20 bg-[#0f172a] text-white">
+        
+        <h2 className="text-3xl md:text-4xl font-bold mb-8">
+          About Me
       </h2>
 
       <p className="max-w-3xl text-gray-400 leading-relaxed text-lg">
@@ -19,5 +21,7 @@ export default function About() {
       </p>
 
     </section>
+    
+    </Reveal>
   );
 }

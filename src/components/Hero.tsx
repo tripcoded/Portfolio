@@ -1,9 +1,10 @@
+import Reveal from "@/components/Reveal";
 import { Github, Linkedin } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="min-h-screen flex flex-col justify-center px-6 md:px-20 py-24 bg-[#0f172a] text-white">
-
+    <Reveal>
+    <section className="min-h-screen flex flex-col justify-center px-6 md:px-20 pt-28 pb-24 bg-[#0f172a] text-white">
       <h1 className="text-4xl md:text-6xl font-bold leading-tight max-w-3xl">
         Hi, I'm <span className="text-cyan-400">Om Abhishek Tripathi</span>
       </h1>
@@ -57,5 +58,7 @@ export default function Hero() {
       </div>
 
     </section>
+    </Reveal>
+
   );
 }

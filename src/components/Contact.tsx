@@ -1,5 +1,7 @@
+import Reveal from "@/components/Reveal";
 export default function Contact() {
   return (
+    <Reveal>
     <section id="contact" className="py-24 px-6 md:px-20 bg-[#0f172a] text-white">
       <h2 className="text-3xl md:text-4xl font-bold mb-8">Contact</h2>
 
@@ -15,5 +17,6 @@ export default function Contact() {
         Email Me
       </a>
     </section>
+    </Reveal>
   );
 }

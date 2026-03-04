@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 export default function TechStack() {
   const skills = [
     "Python",
@@ -13,6 +14,7 @@ export default function TechStack() {
   ];
 
   return (
+    <Reveal>
     <section className="py-24 px-6 md:px-20 bg-[#0f172a] text-white">
       
       <h2 className="text-3xl md:text-4xl font-bold mb-12">
@@ -31,5 +33,6 @@ export default function TechStack() {
       </div>
 
     </section>
+    </Reveal>
   );
 }
