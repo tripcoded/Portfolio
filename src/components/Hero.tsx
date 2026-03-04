@@ -1,64 +1,88 @@
-import Reveal from "@/components/Reveal";
 import { Github, Linkedin } from "lucide-react";
+import Image from "next/image";
 
 export default function Hero() {
   return (
-    <Reveal>
-    <section className="min-h-screen flex flex-col justify-center px-6 md:px-20 pt-28 pb-24 bg-[#0f172a] text-white">
-      <h1 className="text-4xl md:text-6xl font-bold leading-tight max-w-3xl">
-        Hi, I'm <span className="text-cyan-400">Om Abhishek Tripathi</span>
-      </h1>
+    <section className="relative min-h-screen flex items-center px-6 md:px-20 pt-28 pb-24 bg-[#0f172a] text-white overflow-hidden">
 
-      <p className="mt-6 text-lg md:text-xl text-gray-400 max-w-2xl">
-        Web Developer building modern applications and currently exploring
-        Machine Learning to create intelligent systems.
-      </p>
+      {/* Background glow */}
+      <div className="absolute top-[-200px] left-[-200px] w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[150px]"></div>
+      <div className="absolute bottom-[-200px] right-[-200px] w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[150px]"></div>
 
-      {/* Buttons */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-12">
 
-      <div className="mt-8 flex flex-wrap gap-4">
+        {/* TEXT SIDE */}
 
-        <a
-          href="#projects"
-          className="px-6 py-3 bg-cyan-500 text-black rounded-lg font-semibold hover:bg-cyan-400 transition"
-        >
-          View Projects
-        </a>
+        <div className="max-w-xl">
 
-        <a
-          href="/resume.pdf"
-          download
-          className="px-6 py-3 border border-gray-700 rounded-lg hover:border-cyan-400 transition"
-        >
-          Download Resume
-        </a>
+          <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+            Hi, I'm <span className="text-cyan-400">Om Abhishek Tripathi</span>
+          </h1>
 
-      </div>
+          <p className="mt-6 text-lg md:text-xl text-gray-400">
+            Web Developer building modern applications and exploring
+            Machine Learning to create intelligent systems.
+          </p>
 
-      {/* Social Icons */}
+          <div className="mt-8 flex flex-wrap gap-4">
 
-      <div className="flex gap-6 mt-8 text-gray-400">
+            <a
+              href="#projects"
+              className="px-6 py-3 bg-cyan-500 text-black rounded-lg font-semibold hover:bg-cyan-400 transition"
+            >
+              View Projects
+            </a>
 
-        <a
-          href="https://github.com/tripcoded"
-          target="_blank"
-          className="hover:text-cyan-400 transition"
-        >
-          <Github size={28} />
-        </a>
+            <a
+              href="/resume.pdf"
+              download
+              className="px-6 py-3 border border-gray-700 rounded-lg hover:border-cyan-400 transition"
+            >
+              Download Resume
+            </a>
 
-        <a
-          href="https://www.linkedin.com/in/omabhishektripathi/"
-          target="_blank"
-          className="hover:text-cyan-400 transition"
-        >
-          <Linkedin size={28} />
-        </a>
+          </div>
+
+          {/* Social icons */}
+
+          <div className="flex gap-6 mt-8 text-gray-400">
+
+            <a
+              href="https://github.com/tripcoded"
+              target="_blank"
+              className="hover:text-cyan-400 transition"
+            >
+              <Github size={28} />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/omabhishektripathi/"
+              target="_blank"
+              className="hover:text-cyan-400 transition"
+            >
+              <Linkedin size={28} />
+            </a>
+
+          </div>
+
+        </div>
+
+        {/* IMAGE SIDE */}
+
+        <div className="flex-shrink-0 flex justify-center md:justify-end w-full md:w-auto">
+
+          <Image
+            src="/profile.jpeg"
+            alt="Om Abhishek Tripathi"
+            width={320}
+            height={320}
+            className="rounded-full border-4 border-cyan-400 shadow-lg shadow-cyan-500/20"
+          />
+
+        </div>
 
       </div>
 
     </section>
-    </Reveal>
-
   );
 }
