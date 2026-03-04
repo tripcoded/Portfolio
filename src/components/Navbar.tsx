@@ -1,91 +1,99 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<boolean>(false);
 
   return (
-    <nav className="fixed top-0 w-full bg-[#0f172a]/90 backdrop-blur border-b border-gray-800 z-50">
+    <>
+      <nav className="fixed top-0 w-full bg-[#0f172a]/90 backdrop-blur border-b border-gray-800 z-50">
+        <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
 
-      <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+          {/* LEFT SIDE */}
+          <div className="flex items-center gap-4">
 
-        {/* Logo */}
-        <h1 className="text-lg font-bold text-white">
-          Om.
-        </h1>
+            <button
+              onClick={() => setOpen(true)}
+              className="md:hidden text-white"
+            >
+              <Menu size={26} />
+            </button>
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center space-x-6 text-gray-400">
+            <h1 className="text-lg font-bold text-white">
+              Om.
+            </h1>
 
-          <a href="#about" className="hover:text-cyan-400 transition">
-            About
-          </a>
+          </div>
 
-          <a href="#projects" className="hover:text-cyan-400 transition">
-            Projects
-          </a>
+          {/* RIGHT SIDE */}
+          <div className="flex items-center gap-6">
 
-          <a href="#contact" className="hover:text-cyan-400 transition">
-            Contact
-          </a>
+            {/* Desktop navigation */}
+            <div className="hidden md:flex items-center gap-6 text-gray-400">
 
-          <a
-            href="/resume.pdf"
-            download
-            className="ml-4 px-4 py-2 border border-cyan-400 rounded-lg text-cyan-400 hover:bg-cyan-400 hover:text-black transition"
-          >
-            Resume
-          </a>
+              <a href="#about" className="hover:text-cyan-400 transition">
+                About
+              </a>
+
+              <a href="#projects" className="hover:text-cyan-400 transition">
+                Projects
+              </a>
+
+              <a href="#contact" className="hover:text-cyan-400 transition">
+                Contact
+              </a>
+
+            </div>
+
+            {/* Resume button always visible */}
+            <a
+              href="/resume.pdf"
+              download
+              className="px-4 py-2 border border-cyan-400 rounded-lg text-cyan-400 hover:bg-cyan-400 hover:text-black transition"
+            >
+              Resume
+            </a>
+
+          </div>
 
         </div>
-
-        {/* Hamburger Button */}
-        <button
-          onClick={() => setOpen(true)}
-          className="md:hidden text-white"
-        >
-          <Menu size={28} />
-        </button>
-
-      </div>
+      </nav>
 
 
-      {/* Dark Overlay */}
+      {/* OVERLAY */}
       {open && (
         <div
           onClick={() => setOpen(false)}
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
         />
       )}
 
 
-      {/* Mobile Sidebar */}
-      {open && (
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={{ x: 0 }}
-          transition={{ duration: 0.35 }}
-          className="fixed top-0 left-0 h-screen w-[75%] bg-[#020617] z-50 p-8 flex flex-col gap-8"
-        >
+      {/* SIDEBAR */}
+      <motion.div
+        initial={{ x: "-100%" }}
+        animate={{ x: open ? 0 : "-100%" }}
+        transition={{ duration: 0.35 }}
+        className="fixed top-0 left-0 h-screen w-[75%] bg-[#020617] z-50 p-8 flex flex-col"
+      >
 
-          {/* Close Button */}
-          <button
-            onClick={() => setOpen(false)}
-            className="self-end text-white"
-          >
+        {/* CLOSE BUTTON */}
+        <div className="flex justify-end">
+          <button onClick={() => setOpen(false)} className="text-white">
             <X size={28} />
           </button>
+        </div>
 
-          {/* Menu Links */}
+        {/* MENU ITEMS */}
+        <div className="mt-12 flex flex-col gap-8 text-xl text-gray-300">
 
           <a
             href="#about"
             onClick={() => setOpen(false)}
-            className="text-xl text-gray-300 hover:text-cyan-400 transition"
+            className="hover:text-cyan-400 transition"
           >
             About
           </a>
@@ -93,7 +101,7 @@ export default function Navbar() {
           <a
             href="#projects"
             onClick={() => setOpen(false)}
-            className="text-xl text-gray-300 hover:text-cyan-400 transition"
+            className="hover:text-cyan-400 transition"
           >
             Projects
           </a>
@@ -101,22 +109,14 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={() => setOpen(false)}
-            className="text-xl text-gray-300 hover:text-cyan-400 transition"
+            className="hover:text-cyan-400 transition"
           >
             Contact
           </a>
 
-          <a
-            href="/resume.pdf"
-            download
-            className="mt-4 px-4 py-2 border border-cyan-400 rounded-lg text-cyan-400 hover:bg-cyan-400 hover:text-black transition w-fit"
-          >
-            Resume
-          </a>
+        </div>
 
-        </motion.div>
-      )}
-
-    </nav>
+      </motion.div>
+    </>
   );
 }
