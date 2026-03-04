@@ -21,12 +21,21 @@ export default function Navbar() {
           <Link href="#about" className="hover:text-cyan-400 transition">
             About
           </Link>
-          <Link href="#projects" className="hover:text-cyan-400 transition">
+          <a href="#projects" className="hover:text-cyan-400 transition">
             Projects
-          </Link>
+          </a>
           <Link href="#contact" className="hover:text-cyan-400 transition">
             Contact
           </Link>
+            <a
+            href="/resume.pdf"
+            download
+            className="ml-4 px-4 py-2 border border-cyan-400 rounded-lg text-cyan-400 hover:bg-cyan-400 hover:text-black transition"
+            >
+            Resume
+                </a>
+
+
         </div>
 
         {/* Hamburger Icon */}
