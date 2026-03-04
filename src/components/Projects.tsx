@@ -4,29 +4,29 @@ const projects = [
   {
     title: "Track My Bus",
     description:
-      "Real-time bus tracking web application that allows users to monitor live bus locations.",
+      "Real-time bus tracking web application that allows users to monitor live bus locations and plan travel efficiently using location-based updates. Independently designed and implemented the entire system, including architecture, development, and integration of real-time tracking features from end to end .",
     tech: ["React", "Node.js", "MongoDB"],
     image: "/trackmybus.png",
-    github: "https://github.com/tripcoded",
-    demo: "#",
+    github: "https://github.com/tripcoded/Track-My-Bus.git",
+    demo: "https://track-my-bus-teal.vercel.app",
   },
   {
     title: "DealScout",
     description:
-      "Product search and comparison platform powered by backend APIs.",
+      "Product search and comparison platform powered by backend APIs.Worked on the backend development and integration of DealScout, implementing APIs and server-side logic to support product search and price comparison features",
     tech: ["Node.js", "Express"],
     image: "/dealscout.png",
-    github: "https://github.com/tripcoded",
-    demo: "#",
+    github: "https://github.com/tripcoded/DealScout.git",
+    demo: "https://inquisitive-quokka-bc4bab.netlify.app/",
   },
   {
     title: "EduGrow",
     description:
-      "Interactive educational platform with dashboards and responsive UI.",
+      "Interactive educational platform with dashboards and responsive UI.Contributed primarily to frontend development .",
     tech: ["HTML", "CSS", "JS"],
     image: "/edugrow.png",
-    github: "https://github.com/tripcoded",
-    demo: "#",
+    github: "https://github.com/tripcoded/EduGrow.git",
+    demo: "https://edu-grow-zeta.vercel.app/",
   },
 ];
 

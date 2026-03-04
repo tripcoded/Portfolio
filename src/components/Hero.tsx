@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="absolute top-[-200px] left-[-200px] w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[150px]"></div>
       <div className="absolute bottom-[-200px] right-[-200px] w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[150px]"></div>
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-12">
+      <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col-reverse md:flex-row md:items-center items-center justify-between gap-12">
 
         {/* TEXT SIDE */}
 
@@ -69,14 +69,14 @@ export default function Hero() {
 
         {/* IMAGE SIDE */}
 
-        <div className="flex-shrink-0 flex justify-center md:justify-end w-full md:w-auto">
+        <div className="mb-8 md:mb-0 flex justify-center">
 
           <Image
             src="/profile.jpeg"
             alt="Om Abhishek Tripathi"
             width={320}
             height={320}
-            className="rounded-full border-4 border-cyan-400 shadow-lg shadow-cyan-500/20"
+           className="w-[150px] md:w-[320px] h-[150px] md:h-[320px] object-cover rounded-full border-4 border-cyan-400 shadow-lg shadow-cyan-500/20"
           />
 
         </div>
