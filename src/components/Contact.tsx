@@ -1,11 +1,13 @@
+import Reveal from "@/components/Reveal";
 import { Github, Linkedin, Mail, Instagram, Twitter, MessageCircle } from "lucide-react";
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="py-24 px-6 md:px-20 bg-[#0f172a] text-white"
-    >
-      <div className="max-w-5xl mx-auto">
+    <Reveal>
+      <section
+        id="contact"
+        className="py-24 px-6 md:px-20 bg-[#0f172a] text-white"
+      >
+        <div className="max-w-5xl mx-auto">
 
         {/* Heading */}
             <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
@@ -97,5 +99,6 @@ export default function Contact() {
 
       </div>
     </section>
+    </Reveal>
   );
 }

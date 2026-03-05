@@ -37,16 +37,22 @@ export default function Navbar() {
               <a href="#about" className="hover:text-cyan-400 transition">
                 About
               </a>
-
+              <a href="#education" className="hover:text-cyan-400 transition">
+                Education
+              </a>
               <a href="#projects" className="hover:text-cyan-400 transition">
                 Projects
               </a>
-
+              <a href="#certificates" className="hover:text-cyan-400 transition">
+                Certificates
+              </a>
               <a href="#contact" className="hover:text-cyan-400 transition">
                 Contact
               </a>
 
             </div>
+
+
 
             {/* Resume button always visible */}
             <a
@@ -97,6 +103,13 @@ export default function Navbar() {
           >
             About
           </a>
+          <a
+            href="#education"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition"
+          >
+            Education
+          </a>
 
           <a
             href="#projects"
@@ -104,6 +117,13 @@ export default function Navbar() {
             className="hover:text-cyan-400 transition"
           >
             Projects
+          </a>
+          <a
+            href="#certificates"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition"
+          >
+            Certificates
           </a>
 
           <a
