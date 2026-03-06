@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const [open, setOpen] = useState<boolean>(false);
 
   return (
     <>
-      <nav className="fixed top-0 w-full bg-[#0f172a]/90 backdrop-blur border-b border-gray-800 z-50">
+      <nav className="fixed top-0 w-full bg-[var(--surface)] backdrop-blur border-b border-[var(--border)] z-50">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
 
           {/* LEFT SIDE */}
@@ -17,12 +18,12 @@ export default function Navbar() {
 
             <button
               onClick={() => setOpen(true)}
-              className="md:hidden text-white"
+              className="md:hidden"
             >
               <Menu size={26} />
             </button>
 
-            <h1 className="text-lg font-bold text-white">
+            <h1 className="text-lg font-bold">
               Om.
             </h1>
 
@@ -32,7 +33,7 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
 
             {/* Desktop navigation */}
-            <div className="hidden md:flex items-center gap-6 text-gray-400">
+            <div className="hidden md:flex items-center gap-6 text-[var(--muted)]">
 
               <a href="#about" className="hover:text-cyan-400 transition">
                 About
@@ -55,13 +56,16 @@ export default function Navbar() {
 
 
             {/* Resume button always visible */}
-            <a
-              href="/resume.pdf"
-              download
-              className="px-4 py-2 border border-cyan-400 rounded-lg text-cyan-400 hover:bg-cyan-400 hover:text-black transition"
-            >
-              Resume
-            </a>
+            <div className="flex items-center gap-4">
+              <ThemeToggle />
+              <a
+                href="/resume.pdf"
+                download
+                className="px-4 py-2 border border-cyan-400 rounded-lg text-cyan-400 hover:bg-cyan-400 hover:text-black transition"
+              >
+                Resume
+              </a>
+            </div>
 
           </div>
 
@@ -83,18 +87,18 @@ export default function Navbar() {
         initial={{ x: "-100%" }}
         animate={{ x: open ? 0 : "-100%" }}
         transition={{ duration: 0.35 }}
-        className="fixed top-0 left-0 h-screen w-[75%] bg-[#020617] z-50 p-8 flex flex-col"
+        className="fixed top-0 left-0 h-screen w-[75%] bg-[var(--surface-strong)] z-50 p-8 flex flex-col"
       >
 
         {/* CLOSE BUTTON */}
         <div className="flex justify-end">
-          <button onClick={() => setOpen(false)} className="text-white">
+          <button onClick={() => setOpen(false)}>
             <X size={28} />
           </button>
         </div>
 
         {/* MENU ITEMS */}
-        <div className="mt-12 flex flex-col gap-8 text-xl text-gray-300">
+        <div className="mt-12 flex flex-col gap-8 text-xl text-[var(--muted)]">
 
           <a
             href="#about"

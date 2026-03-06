@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="bg-[#0f172a] text-white px-6 md:px-20 pt-28 pb-24 relative overflow-hidden">
+    <section className="bg-[var(--surface)] text-[var(--foreground)] px-6 md:px-20 pt-28 pb-24 relative overflow-hidden">
 
       {/* Background glow */}
       <div className="absolute top-[-200px] left-[-200px] w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[150px]"></div>
@@ -18,7 +18,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="relative z-10 max-w-6xl mx-auto border border-gray-800 rounded-xl p-10 md:p-16 hover:border-cyan-400 transition"
+        className="relative z-10 max-w-6xl mx-auto border border-[var(--border)] rounded-xl p-10 md:p-16 hover:border-cyan-400 transition"
       >
 
         <div className="w-full flex flex-col-reverse md:flex-row items-center justify-between gap-12">
@@ -28,10 +28,10 @@ export default function Hero() {
           <div className="max-w-xl">
 
             <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-              Hi, I'm <span className="text-cyan-400">Om Abhishek Tripathi</span>
+              Hi, I&apos;m <span className="text-cyan-400">Om Abhishek Tripathi</span>
             </h1>
 
-            <p className="mt-6 text-lg md:text-xl text-gray-400">
+            <p className="mt-6 text-lg md:text-xl text-[var(--muted)]">
               Web Developer building modern applications and exploring
               Machine Learning to create intelligent systems.
             </p>
@@ -48,7 +48,7 @@ export default function Hero() {
               <a
                 href="/resume.pdf"
                 download
-                className="px-6 py-3 border border-gray-700 rounded-lg hover:border-cyan-400 transition"
+                className="px-6 py-3 border border-[var(--border)] rounded-lg hover:border-cyan-400 transition"
               >
                 Download Resume
               </a>
@@ -57,7 +57,7 @@ export default function Hero() {
 
             {/* Social icons */}
 
-            <div className="flex gap-6 mt-8 text-gray-400">
+            <div className="flex gap-6 mt-8 text-[var(--muted)]">
 
               <a
                 href="https://github.com/tripcoded"

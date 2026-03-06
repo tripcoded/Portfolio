@@ -42,7 +42,7 @@ const projects = [
 export default function Projects() {
   return (
     <Reveal>
-    <section id="projects" className="py-24 px-6 md:px-20 bg-[#0f172a] text-white">
+    <section id="projects" className="py-24 px-6 md:px-20 bg-[var(--surface)] text-[var(--foreground)]">
       <h2 className="text-3xl md:text-4xl font-bold mb-12">Projects</h2>
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -59,13 +59,13 @@ export default function Projects() {
     </div>
     <h3 className="text-2xl font-semibold mb-2">{project.title}</h3>
 
-    <p className="text-gray-400 mb-4">{project.description}</p>
+    <p className="text-[var(--muted)] mb-4">{project.description}</p>
 
     <div className="flex flex-wrap gap-2 mb-4">
       {project.tech.map((t, i) => (
         <span
           key={i}
-          className="text-sm bg-gray-800 px-3 py-1 rounded-md text-gray-300"
+          className="text-sm bg-[var(--card)] px-3 py-1 rounded-md text-[var(--muted)]"
         >
           {t}
         </span>
@@ -76,7 +76,7 @@ export default function Projects() {
       <a
         href={project.github}
         target="_blank"
-        className="text-sm px-4 py-2 border border-gray-700 rounded-lg hover:border-cyan-400 transition"
+        className="text-sm px-4 py-2 border border-[var(--border)] rounded-lg hover:border-cyan-400 transition"
       >
         GitHub
       </a>

@@ -2,13 +2,13 @@ import Reveal from "@/components/Reveal";
 export default function About() {
   return (
     <Reveal>
-      <section id="about" className="py-24 px-6 md:px-20 bg-[#0f172a] text-white">
+      <section id="about" className="py-24 px-6 md:px-20 bg-[var(--surface)] text-[var(--foreground)]">
         
         <h2 className="text-3xl md:text-4xl font-bold mb-8">
           About Me
       </h2>
 
-      <p className="max-w-3xl text-gray-400 leading-relaxed text-lg">
+      <p className="max-w-3xl text-[var(--muted)] leading-relaxed text-lg">
         I am a B.Tech Information Technology student with a strong interest in
         building scalable web applications. I have worked on full-stack and
         frontend projects using modern technologies like React, Node.js and

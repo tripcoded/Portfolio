@@ -2,7 +2,9 @@ import Reveal from "@/components/Reveal";
 export default function TechStack() {
   const skills = [
     "Python",
-    "C++",
+    "C",
+    "Flask",
+    "Typescript",
     "JavaScript",
     "React",
     "Node.js",
@@ -15,7 +17,7 @@ export default function TechStack() {
 
   return (
     <Reveal>
-    <section className="py-24 px-6 md:px-20 bg-[#0f172a] text-white">
+    <section className="py-24 px-6 md:px-20 bg-[var(--surface)] text-[var(--foreground)]">
       
       <h2 className="text-3xl md:text-4xl font-bold mb-12">
         Tech Stack
@@ -25,7 +27,7 @@ export default function TechStack() {
         {skills.map((skill, index) => (
           <span
             key={index}
-            className="px-4 py-2 bg-gray-800 rounded-lg text-gray-300 hover:bg-cyan-500 hover:text-black transition"
+            className="px-4 py-2 bg-[var(--card)] rounded-lg text-[var(--muted)] hover:bg-cyan-500 hover:text-black transition"
           >
             {skill}
           </span>

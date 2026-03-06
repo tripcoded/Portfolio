@@ -34,7 +34,7 @@ export default function Certificates() {
     <Reveal>
       <section
         id="certificates"
-        className="py-24 px-6 md:px-20 bg-[#020617] text-white"
+        className="py-24 px-6 md:px-20 bg-[var(--surface)] text-[var(--foreground)]"
       >
         <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
           Certificates
@@ -45,17 +45,17 @@ export default function Certificates() {
           {certificates.map((cert, index) => (
             <div
               key={index}
-              className="border border-gray-800 rounded-xl p-6 hover:border-cyan-400 hover:-translate-y-1 transition duration-300"
+              className="border border-[var(--border)] rounded-xl p-6 hover:border-cyan-400 hover:-translate-y-1 transition duration-300"
             >
               <h3 className="text-xl font-semibold mb-2">
                 {cert.title}
               </h3>
 
-              <p className="text-gray-400 text-sm">
+              <p className="text-[var(--muted)] text-sm">
                 {cert.issuer}
               </p>
 
-              <p className="text-gray-500 text-sm mb-4">
+              <p className="text-[var(--soft)] text-sm mb-4">
                 {cert.date}
               </p>
 

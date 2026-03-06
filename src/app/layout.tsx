@@ -1,6 +1,7 @@
 import "./globals.css";
 import PageReveal from "@/components/PageReveal";
 import type { Metadata } from "next";
+import ThemeProvider from "@/components/Themeprovider";
 
 export const metadata: Metadata = {
   title: "Om Abhishek Tripathi | Portfolio",
@@ -17,10 +18,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
-        <PageReveal />
-        {children}
+        <ThemeProvider>
+          <PageReveal />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

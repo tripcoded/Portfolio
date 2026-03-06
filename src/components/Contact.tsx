@@ -1,17 +1,17 @@
 import Reveal from "@/components/Reveal";
-import { Github, Linkedin, Mail, Instagram, Twitter, MessageCircle } from "lucide-react";
+import { Github, Linkedin, Mail, Instagram, Twitter } from "lucide-react";
 export default function Contact() {
   return (
     <Reveal>
       <section
         id="contact"
-        className="py-24 px-6 md:px-20 bg-[#0f172a] text-white"
+        className="py-24 px-6 md:px-20 bg-[var(--surface)] text-[var(--foreground)]"
       >
         <div className="max-w-5xl mx-auto">
 
         {/* Heading */}
             <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-            Have an Idea? <span className="text-cyan-400">Let's Build It Together.</span>
+            Have an Idea? <span className="text-cyan-400">Let&apos;s Build It Together.</span>
             </h2>
 
         {/* Cards */}
@@ -20,20 +20,20 @@ export default function Contact() {
 
           {/* Email Card */}
 
-          <div className="border border-gray-800 rounded-xl p-8 hover:border-cyan-400 transition">
+          <div className="border border-[var(--border)] rounded-xl p-8 hover:border-cyan-400 transition">
 
             <h3 className="text-xl font-semibold mb-4">
               Shoot me an email
             </h3>
 
-            <p className="text-gray-400 mb-6">
+            <p className="text-[var(--muted)] mb-6">
               Interested in working together or discussing a project?
               Feel free to reach out.
             </p>
 
             <a
               href="mailto:omabhishektripathi@gmail.com"
-              className="inline-flex items-center gap-3 px-5 py-3 border border-gray-700 rounded-lg hover:border-cyan-400 transition"
+              className="inline-flex items-center gap-3 px-5 py-3 border border-[var(--border)] rounded-lg hover:border-cyan-400 transition"
             >
               <Mail size={18} />
               Email Me
@@ -43,17 +43,17 @@ export default function Contact() {
 
           {/* Social Card */}
 
-          <div className="border border-gray-800 rounded-xl p-8 hover:border-cyan-400 transition">
+          <div className="border border-[var(--border)] rounded-xl p-8 hover:border-cyan-400 transition">
 
             <h3 className="text-xl font-semibold mb-4">
               Connect With Me
             </h3>
 
-            <p className="text-gray-400 mb-6">
+            <p className="text-[var(--muted)] mb-6">
               You can also find me on these platforms.
             </p>
 
-            <div className="flex flex-wrap gap-6 text-gray-400">
+            <div className="flex flex-wrap gap-6 text-[var(--muted)]">
 
               <a
                 href="https://github.com/tripcoded"
