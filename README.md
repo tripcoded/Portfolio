@@ -1,6 +1,6 @@
 # 💼 Portfolio Website
 
-**🌐 [Visit Portfolio](https://om.teampardox.in)**
+**🌐 [Visit Portfolio](https://om.teamparadox.in)**
 
 A modern, fully responsive portfolio website built with [Next.js](https://nextjs.org), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com/). Features smooth animations, dark/light theme support, and showcases projects, skills, education, and certificates.
 
