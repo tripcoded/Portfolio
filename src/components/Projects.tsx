@@ -20,6 +20,15 @@ const projects = [
     demo: "https://inquisitive-quokka-bc4bab.netlify.app/",
   },
   {
+    title: "ARIA – Personal AI Assistant",
+    description:
+      "A personal AI assistant designed to store knowledge, retrieve context from PDFs, YouTube videos, and GitHub repositories, and respond naturally like a conversational assistant.The backend currently runs locally due to resource constraints, while the frontend and AI pipeline are fully implemented.",
+    tech: ["Next.js", "Python", "LangChain", "ChromaDB", "Groq API"],
+    image: "/aria.png",
+    github: "https://github.com/tripcoded/ARIA-mypersonalAI",
+    demo: "https://aria-mypersonal-ai.vercel.app/"
+  },
+  {
     title: "EduGrow",
     description:
       "Interactive educational platform with dashboards and responsive UI.Contributed primarily to frontend development .",

@@ -141,5 +141,5 @@ For inquiries or permissions, please contact the author directly.
 
 ---
 
-**Built with ❤️ by Om Abhishek Tripathi** | [GitHub](https://github.com/tripcoded) | [Portfolio](https://om.teampardox.in)
+**Built with ❤️ by Om Abhishek Tripathi** | [GitHub](https://github.com/tripcoded) | [Portfolio](https://om.teamparadox.in)
 
