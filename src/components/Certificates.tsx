@@ -27,6 +27,12 @@ const certificates = [
     date: "2025",
     link: "/certificates/paranoxfinalist.jpeg",
   },
+  {
+    title: "Elite Hack 1.0 Participant",
+    issuer: "Elite Coders",
+    date: "2025",
+    link: "/certificates/elitehack1.0.png",
+  },
 ];
 
 export default function Certificates() {
