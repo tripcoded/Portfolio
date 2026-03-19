@@ -30,8 +30,14 @@ const certificates = [
   {
     title: "Elite Hack 1.0 Participant",
     issuer: "Elite Coders",
-    date: "2025",
+    date: "2026",
     link: "/certificates/elitehack1.0.png",
+  },
+  {
+    title: "IBM Granite Models for Software Development",
+    issuer: "IBM",
+    date: "2026",
+    link: "/certificates/IBMgranite.jpeg",
   },
 ];
 
