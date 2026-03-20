@@ -60,7 +60,7 @@ function getFloatTransition(index: number, reduceMotion: boolean) {
 }
 
 export default function TechStack() {
-  const shouldReduceMotion = useReducedMotion();
+const shouldReduceMotion = useReducedMotion() ?? false;
   const [active, setActive] = useState<string | null>(null);
 
   return (
