@@ -2,10 +2,6 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
 import Reveal from "@/components/Reveal";
 
 const skills = [
@@ -69,19 +65,6 @@ export default function TechStack() {
 
   return (
     <Reveal>
-      <section
-        id="tech-stack"
-        className="relative overflow-hidden bg-[var(--surface)] px-6 py-24 text-[var(--foreground)] md:px-20"
-      >
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-[-7rem] top-12 h-64 w-64 rounded-full bg-cyan-400/12 blur-[100px]" />
-          <div className="absolute bottom-[-6rem] right-[-4rem] h-64 w-64 rounded-full bg-sky-500/10 blur-[100px]" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-5xl">
-          <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">
-            Tech Stack
-          </h2>
       <section
         id="tech-stack"
         className="relative overflow-hidden bg-[var(--surface)] px-6 py-24 text-[var(--foreground)] md:px-20"
