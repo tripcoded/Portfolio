@@ -2,6 +2,15 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 const projects = [
   {
+    title: "ARIA – Personal AI Assistant",
+    description:
+      "A personal AI assistant designed to store knowledge, retrieve context from PDFs, YouTube videos, and GitHub repositories, and respond naturally like a conversational assistant.The backend currently runs locally due to resource constraints, while the frontend and AI pipeline are fully implemented.",
+    tech: ["Next.js", "Python", "LangChain", "ChromaDB", "Groq API"],
+    image: "/aria.png",
+    github: "https://github.com/tripcoded/ARIA-mypersonalAI",
+    demo: "https://aria-mypersonal-ai.vercel.app/"
+  },
+  {
     title: "Track My Bus",
     description:
       "Real-time bus tracking web application that allows users to monitor live bus locations and plan travel efficiently using location-based updates. Independently designed and implemented the entire system, including architecture, development, and integration of real-time tracking features from end to end .",
@@ -18,15 +27,6 @@ const projects = [
     image: "/dealscout.png",
     github: "https://github.com/tripcoded/DealScout.git",
     demo: "https://inquisitive-quokka-bc4bab.netlify.app/",
-  },
-  {
-    title: "ARIA – Personal AI Assistant",
-    description:
-      "A personal AI assistant designed to store knowledge, retrieve context from PDFs, YouTube videos, and GitHub repositories, and respond naturally like a conversational assistant.The backend currently runs locally due to resource constraints, while the frontend and AI pipeline are fully implemented.",
-    tech: ["Next.js", "Python", "LangChain", "ChromaDB", "Groq API"],
-    image: "/aria.png",
-    github: "https://github.com/tripcoded/ARIA-mypersonalAI",
-    demo: "https://aria-mypersonal-ai.vercel.app/"
   },
   {
     title: "EduGrow",
