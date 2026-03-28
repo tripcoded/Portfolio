@@ -59,6 +59,8 @@ src/
 1. **Install dependencies**:
 ```bash
 npm install
+# or, if you prefer scripts
+npm run install
 # or
 yarn install
 # or
@@ -82,6 +84,16 @@ bun dev
 Navigate to [http://localhost:3000](http://localhost:3000) to see your portfolio.
 
 The page will auto-update as you edit files. TypeScript provides type safety across your components.
+
+### Environment Variables
+
+Create a `.env.local` file in the project root if you want the contact form to send emails:
+
+```env
+GMAIL_USER=yourgmail@gmail.com
+GMAIL_APP_PASSWORD=your-16-digit-app-password
+CONTACT_RECEIVER_EMAIL=yourgmail@gmail.com
+```
 
 ## 📦 Available Scripts
 
