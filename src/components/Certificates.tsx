@@ -39,6 +39,12 @@ const certificates = [
     date: "2026",
     link: "/certificates/IBMgranite.jpeg",
   },
+  {
+    title: "IBM Skillls Build AI Strategy & Business Intelligence Internship",
+    issuer: "CSRBOX,AICTE",
+    date: "2026",
+    link: "/certificates/ibm_internship.pdf",
+  },
 ];
 
 export default function Certificates() {
