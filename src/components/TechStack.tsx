@@ -9,8 +9,6 @@ const skills = [
   "C",
   "Flask",
   "TypeScript",
-  "JavaScript",
-  "React",
   "Node.js",
   "MongoDB",
   "HTML",
@@ -19,7 +17,7 @@ const skills = [
   "Machine Learning",
   "Artificial Intelligence",
   "RAG",
-  "Transformers",
+  
 
 ];
 
