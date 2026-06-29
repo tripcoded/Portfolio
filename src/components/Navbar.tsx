@@ -44,6 +44,9 @@ export default function Navbar() {
               <a href="#projects" className="hover:text-cyan-400 transition">
                 Projects
               </a>
+              <a href="#contributions" className="hover:text-cyan-400 transition">
+                Contributions
+              </a>
               <a href="#certificates" className="hover:text-cyan-400 transition">
                 Certificates
               </a>
@@ -121,6 +124,13 @@ export default function Navbar() {
             className="hover:text-cyan-400 transition"
           >
             Projects
+          </a>
+          <a
+            href="#contributions"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition"
+          >
+            Contributions
           </a>
           <a
             href="#certificates"

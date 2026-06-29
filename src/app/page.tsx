@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import TechStack from "@/components/TechStack";
 import Projects from "@/components/Projects";
+import Contributions from "@/components/Contributions";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Education from "@/components/education";
@@ -17,6 +18,7 @@ export default function Home() {
       <Education />
       <TechStack />
       <Projects />
+      <Contributions />
       <Certificates />
       <Contact />
       <Footer />

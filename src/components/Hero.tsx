@@ -32,8 +32,8 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 text-lg md:text-xl text-[var(--muted)]">
-              Web Developer building modern applications and exploring
-              Machine Learning to create intelligent systems.
+              B.Tech IT student building software projects, exploring Machine Learning to create intelligent systems, and practicing Data Structures and Algorithms to strengthen problem-solving skills.
+
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
