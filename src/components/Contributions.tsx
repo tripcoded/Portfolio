@@ -14,7 +14,7 @@ type Contribution = {
 };
 
 const totalMergedPullRequests = 8;
-const mergedPullRequestsLink = "https://github.com/pulls/authored?q=is%3Apr+author%3A%40me+state%3Aclosed+archived%3Afalse+sort%3Aupdated-desc";
+// const mergedPullRequestsLink = "https://github.com/pulls/authored?q=is%3Apr+author%3A%40me+state%3Aclosed+archived%3Afalse+sort%3Aupdated-desc";
 
 // Add, remove, or reorder contribution cards by editing this array.
 const contributions: Contribution[] = [
@@ -23,7 +23,7 @@ const contributions: Contribution[] = [
     organization: "AOSSIE",
     date: "2025",
     description:
-      "Contributed to this organization and worked specifically on merge conflicts and resolved multiple code issues caused by those merge conflicts.Restored valid syntax and fixed build breaking errors.",
+      "Resolved merge conflicts, restored broken syntax, and fixed buld errors to ensure successful project compilation and maintaining code stability.",
     tech: ["Open Source", "Git", "GitHub", "Merge Conflicts"],
     pullRequest: "https://github.com/AOSSIE-Org/DebateAI/pull/139",
     repository: "https://github.com/AOSSIE-Org/DebateAI/tree/main",
@@ -39,11 +39,11 @@ const contributions: Contribution[] = [
     repository: "https://github.com/ArduPilot/MethodicConfigurator",
   },
   {
-    title: "ECWoC 2026 Open Source Contributor",
+    title: "Ai-Powered Career Advice",
     organization: "Elite Coders",
     date: "2026",
     description:
-      "Contributed to open source projects by improving authentication workflows, fixing issues, and collaborating through GitHub pull requests.",
+      "Implemented input validation and contextual error handling for the career search feature, preventing invalid queries and enhancing user experience through meaningful feedback and search guidance.",
     tech: ["Open Source", "Git", "GitHub", "Workflow", "JWT", "Authentication"],
     pullRequest: "https://github.com/ABHIJEET-0001/AI-Powered-Career-Advice-/pull/191",
     repository: "https://github.com/ABHIJEET-0001/AI-Powered-Career-Advice-",
@@ -80,11 +80,10 @@ export default function Contributions() {
           </div>
 
           <p className="text-sm text-[var(--soft)]">
-            {totalMergedPullRequests} merged PRs in total, showcasing 3 featured
-            contributions here and many more.
+            Contributed to multiple open-source organizations with {totalMergedPullRequests} merged pull requests. Highlighted contirubutions are shown below.
           </p>
 
-          {mergedPullRequestsLink && (
+          {/* {mergedPullRequestsLink && (
             <a
               href={mergedPullRequestsLink}
               target="_blank"
@@ -94,7 +93,7 @@ export default function Contributions() {
               <GitPullRequest size={16} />
               View All Merged PRs
             </a>
-          )}
+          )} */}
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
