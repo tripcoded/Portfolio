@@ -11,6 +11,15 @@ const projects = [
     demo: "https://aria-mypersonal-ai.vercel.app/"
   },
   {
+    title: "Theft Alert-Extension",
+    description:
+      "Contributed to integrating Google Gemini for AI-based phishing analysis and supported FastAPI backend architecture and analysis-pipeline design. Also contirbuted in documentation the system architecture, APIs, and workflows..",
+    tech: ["Chrommium V3", "Python", "Google Gemini", "FastAPI"],
+    image: "/Theftalert.png",
+    github: "https://github.com/tripcoded/Phishing-and-Fraud-Detection-Extension.githttps://github.com/tripcoded/ARIA-mypersonalAI",
+    // =demo:
+  },
+  {
     title: "Track My Bus",
     description:
       "Real-time bus tracking web application that allows users to monitor live bus locations and plan travel efficiently using location-based updates. Independently designed and implemented the entire system, including architecture, development, and integration of real-time tracking features from end to end .",
