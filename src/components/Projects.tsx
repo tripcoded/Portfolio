@@ -16,8 +16,7 @@ const projects = [
       "Contributed to integrating Google Gemini for AI-based phishing analysis and supported FastAPI backend architecture and analysis-pipeline design. Also contirbuted in documentation the system architecture, APIs, and workflows..",
     tech: ["Chrommium V3", "Python", "Google Gemini", "FastAPI"],
     image: "/Theftalert.png",
-    github: "https://github.com/tripcoded/Phishing-and-Fraud-Detection-Extension.githttps://github.com/tripcoded/ARIA-mypersonalAI",
-    // =demo:
+    github: "https://github.com/tripcoded/Phishing-and-Fraud-Detection-Extension",
   },
   {
     title: "Track My Bus",
@@ -99,12 +98,16 @@ export default function Projects() {
         GitHub
       </a>
 
-      <a
-        href={project.demo}
-        className="text-sm px-4 py-2 bg-cyan-500 text-black rounded-lg hover:bg-cyan-400 transition"
-      >
-        Live Demo
-      </a>
+      {project.demo && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm px-4 py-2 bg-cyan-500 text-black rounded-lg hover:bg-cyan-400 transition"
+        >
+          Live Demo
+        </a>
+      )}
     </div>
   </div>
 ))}
