@@ -8,6 +8,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Education from "@/components/education";
 import Certificates from "@/components/Certificates";
+import Experience from "@/components/Experience";
 
 export default function Home() {
   return (
@@ -15,10 +16,11 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
-      <Education />
       <TechStack />
+      <Experience />
       <Projects />
       <Contributions />
+      <Education />
       <Certificates />
       <Contact />
       <Footer />

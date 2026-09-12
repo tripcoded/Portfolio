@@ -18,7 +18,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setOpen(true)}
-              className="md:hidden"
+              className="lg:hidden"
             >
               <Menu size={26} />
             </button>
@@ -33,13 +33,16 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
 
             {/* Desktop navigation */}
-            <div className="hidden md:flex items-center gap-6 text-[var(--muted)]">
+            <div className="hidden lg:flex items-center gap-6 text-[var(--muted)]">
 
               <a href="#about" className="hover:text-cyan-400 transition">
                 About
               </a>
               <a href="#education" className="hover:text-cyan-400 transition">
                 Education
+              </a>
+              <a href="#experience" className="hover:text-cyan-400 transition">
+                Experience
               </a>
               <a href="#projects" className="hover:text-cyan-400 transition">
                 Projects
@@ -116,6 +119,13 @@ export default function Navbar() {
             className="hover:text-cyan-400 transition"
           >
             Education
+          </a>
+          <a
+            href="#experience"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition"
+          >
+            Experience
           </a>
 
           <a

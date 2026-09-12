@@ -34,13 +34,13 @@ export default function Education() {
         <div className="relative max-w-4xl mx-auto">
 
           {/* vertical line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-[2px] bg-[var(--border)] h-full"></div>
+          <div className="absolute left-4 top-0 h-full w-[2px] bg-[var(--border)] md:left-1/2 md:-translate-x-1/2"></div>
 
           {education.map((item, index) => (
             <div
               key={index}
-              className={`relative mb-16 flex ${
-                index % 2 === 0 ? "justify-start" : "justify-end"
+              className={`relative mb-16 flex pl-12 md:pl-0 ${
+                index % 2 === 0 ? "md:justify-start" : "md:justify-end"
               }`}
             >
 
@@ -62,7 +62,7 @@ export default function Education() {
               </div>
 
               {/* timeline dot */}
-              <span className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-cyan-400 rounded-full border-4 border-[var(--surface)]"></span>
+              <span className="absolute left-4 top-7 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-[var(--surface)] bg-cyan-400 md:left-1/2"></span>
 
             </div>
           ))}

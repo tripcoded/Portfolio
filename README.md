@@ -2,7 +2,11 @@
 
 **🌐 [Visit Portfolio](https://om.teamparadox.in)**
 
-A modern, fully responsive portfolio website built with [Next.js](https://nextjs.org), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com/). Features smooth animations, dark/light theme support, and showcases projects, skills, education, and certificates.
+> **Copyright © 2026 Tripcoded. All rights reserved.**
+>
+> This is a proprietary portfolio project. The content, concepts, visual design, branding, layout, copy, source code, and other original material in this repository belong to **Tripcoded**. Copying, reproducing, adapting, redistributing, republishing, or using any part of this project without prior written permission is strictly prohibited and is not permitted.
+
+A modern, fully responsive portfolio website built with [Next.js](https://nextjs.org), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com/). It features smooth animations, dark/light theme support, and sections for projects, skills, experience, education, and certificates.
 
 ## ✨ Features
 
@@ -35,7 +39,7 @@ src/
     ├── About.tsx            # About section
     ├── Certificates.tsx     # Certificates showcase
     ├── Contact.tsx          # Contact form/section
-    ├── Education.tsx        # Education section
+    ├── education.tsx        # Education section
     ├── Footer.tsx           # Footer component
     ├── Hero.tsx             # Hero section
     ├── Navbar.tsx           # Navigation bar
@@ -137,21 +141,22 @@ To learn more about the technologies used:
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/) - Type safety
 - [App Router Guide](https://nextjs.org/docs/app) - Next.js routing
 
-## 📝 License & Copyright
+## ⚠️ Copyright & Permissions
 
-**© 2026 - All Rights Reserved**
+**Copyright © 2026 Tripcoded. All rights reserved.**
 
-This portfolio is a **personal project** and is **NOT open source**. 
+This project is **proprietary and not open source**. No permission is granted to copy, clone, scrape, reproduce, modify, publish, distribute, sell, or reuse this repository or any part of it without prior written authorization from Tripcoded.
 
-**⚠️ Legal Notice**: Unauthorized copying, reproduction, distribution, or use of this code in any form is strictly prohibited and will result in legal action. This includes but is not limited to:
-- Copying or cloning this repository
-- Using the code or design for personal or commercial projects
-- Distributing modified or unmodified versions
-- Using components or assets without explicit written permission
+This restriction applies to, among other things:
 
-For inquiries or permissions, please contact the author directly.
+- Portfolio content, written copy, project descriptions, and other original material
+- The visual design, layout, user experience, interactions, and branding
+- The underlying ideas, structure, source code, components, and implementation
+- Personal or commercial derivative works, templates, or substantially similar copies
+
+Please do not use this project as the basis for another portfolio, website, template, or product without written permission. Unauthorized use may result in takedown requests or other legal action. Contact Tripcoded before using, adapting, or redistributing any part of this project.
 
 ---
 
-**Built with ❤️ by Om Abhishek Tripathi** | [GitHub](https://github.com/tripcoded) | [Portfolio](https://om.teamparadox.in)
+**Built by Om Abhishek Tripathi / Tripcoded** | [GitHub](https://github.com/tripcoded) | [Portfolio](https://om.teamparadox.in)
 
