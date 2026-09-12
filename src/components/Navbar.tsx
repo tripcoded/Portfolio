@@ -38,8 +38,8 @@ export default function Navbar() {
               <a href="#about" className="hover:text-cyan-400 transition">
                 About
               </a>
-              <a href="#education" className="hover:text-cyan-400 transition">
-                Education
+              <a href="#tech-stack" className="hover:text-cyan-400 transition">
+                Tech Stack
               </a>
               <a href="#experience" className="hover:text-cyan-400 transition">
                 Experience
@@ -49,6 +49,9 @@ export default function Navbar() {
               </a>
               <a href="#contributions" className="hover:text-cyan-400 transition">
                 Contributions
+              </a>
+              <a href="#education" className="hover:text-cyan-400 transition">
+                Education
               </a>
               <a href="#certificates" className="hover:text-cyan-400 transition">
                 Certificates
@@ -114,11 +117,11 @@ export default function Navbar() {
             About
           </a>
           <a
-            href="#education"
+            href="#tech-stack"
             onClick={() => setOpen(false)}
             className="hover:text-cyan-400 transition"
           >
-            Education
+            Tech Stack
           </a>
           <a
             href="#experience"
@@ -141,6 +144,13 @@ export default function Navbar() {
             className="hover:text-cyan-400 transition"
           >
             Contributions
+          </a>
+          <a
+            href="#education"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition"
+          >
+            Education
           </a>
           <a
             href="#certificates"
