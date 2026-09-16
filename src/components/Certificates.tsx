@@ -40,8 +40,8 @@ const certificates = [
     link: "/certificates/IBMgranite.jpeg",
   },
   {
-    title: "IBM Skillls Build AI Strategy & Business Intelligence Internship",
-    issuer: "CSRBOX,AICTE",
+    title: "IBM SkillsBuild AI Strategy & Business Intelligence Internship",
+    issuer: "CSRBOX, AICTE",
     date: "2026",
     link: "/certificates/ibm_internship.pdf",
   },

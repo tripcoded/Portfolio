@@ -20,7 +20,7 @@ const experiences: ExperienceItem[] = [
     location: "IET Gorakhpur",
     current: true,
     highlights: [
-      "Coordinate technical initiatives for the college technical team and support student-led technical activities.",
+      "Coordinate technical initiatives for the college's technical community and support student-led technical activities.",
       "Help with planning, collaboration, and execution across projects, events, and team workflows.",
     ],
     tags: ["Leadership", "Technical Team", "Coordination"],
@@ -54,7 +54,7 @@ const experiences: ExperienceItem[] = [
     period: "December 2025 - February 2026",
     location: "Delhi, Remote",
     highlights: [
-      "Represented Entrepreneurship Development Cell (eDC), IIT Delhi as a Campus Ambassador, promoting entrepreneurship initiatives and increasing student participation through targeted outreach and engagement campaigns.",
+      "Represented Entrepreneurship Development Cell (eDC), IIT Delhi, as a Campus Ambassador, promoting entrepreneurship initiatives and increasing student participation through targeted outreach and engagement campaigns.",
     ],
     tags: ["Entrepreneurship", "Outreach", "Community"],
   },

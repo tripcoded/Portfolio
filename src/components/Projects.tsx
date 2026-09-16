@@ -4,7 +4,7 @@ const projects = [
   {
     title: "ARIA – Personal AI Assistant",
     description:
-      "A personal AI assistant designed to store knowledge, retrieve context from PDFs, YouTube videos, and GitHub repositories, and respond naturally like a conversational assistant.The backend currently runs locally due to resource constraints, while the frontend and AI pipeline are fully implemented.",
+      "A personal AI assistant designed to store knowledge, retrieve context from PDFs, YouTube videos, and GitHub repositories, and provide context-aware responses. The backend currently runs locally due to resource constraints, while the frontend and AI pipeline are fully implemented.",
     tech: ["Next.js", "Python", "LangChain", "ChromaDB", "Groq API"],
     image: "/aria.png",
     github: "https://github.com/tripcoded/ARIA-mypersonalAI",
@@ -13,7 +13,7 @@ const projects = [
   {
     title: "Theft Alert-Extension",
     description:
-      "Contributed to integrating Google Gemini for AI-based phishing analysis and supported FastAPI backend architecture and analysis-pipeline design. Also contirbuted in documentation the system architecture, APIs, and workflows..",
+      "Contributed to integrating Google Gemini for AI-based phishing analysis and supported the FastAPI backend architecture and analysis pipeline design. Also contributed to documenting the system architecture, APIs, and workflows.",
     tech: ["Chrommium V3", "Python", "Google Gemini", "FastAPI"],
     image: "/Theftalert.png",
     github: "https://github.com/tripcoded/Phishing-and-Fraud-Detection-Extension",
@@ -21,7 +21,7 @@ const projects = [
   {
     title: "Track My Bus",
     description:
-      "Real-time bus tracking web application that allows users to monitor live bus locations and plan travel efficiently using location-based updates. Independently designed and implemented the entire system, including architecture, development, and integration of real-time tracking features from end to end .",
+      "Real-time bus tracking web application that allows users to monitor live bus locations and plan travel efficiently using location-based updates. Independently designed and implemented the entire system, including its architecture, development, and real-time tracking features.",
     tech: ["React", "Node.js", "MongoDB"],
     image: "/trackmybus.png",
     github: "https://github.com/tripcoded/Track-My-Bus.git",
@@ -30,7 +30,7 @@ const projects = [
   {
     title: "DealScout",
     description:
-      "Product search and comparison platform powered by backend APIs.Worked on the backend development and integration of DealScout, implementing APIs and server-side logic to support product search and price comparison features",
+      "Product search and comparison platform powered by backend APIs. Worked on the backend development and integration of DealScout, implementing APIs and server-side logic to support product search and price comparison features.",
     tech: ["Node.js", "Express"],
     image: "/dealscout.png",
     github: "https://github.com/tripcoded/DealScout.git",
@@ -39,7 +39,7 @@ const projects = [
   {
     title: "EduGrow",
     description:
-      "Interactive educational platform with dashboards and responsive UI.Contributed primarily to frontend development .",
+      "Interactive educational platform with dashboards and responsive UI. Contributed primarily to frontend development..",
     tech: ["HTML", "CSS", "JS"],
     image: "/edugrow.png",
     github: "https://github.com/tripcoded/EduGrow.git",

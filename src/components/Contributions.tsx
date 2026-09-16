@@ -23,7 +23,7 @@ const contributions: Contribution[] = [
     organization: "AOSSIE",
     date: "2025",
     description:
-      "Resolved merge conflicts, restored broken syntax, and fixed buld errors to ensure successful project compilation and maintaining code stability.",
+      "Resolved merge conflicts, restored broken syntax, and fixed build errors to ensure successful project compilation and maintain code stability.",
     tech: ["Open Source", "Git", "GitHub", "Merge Conflicts"],
     pullRequest: "https://github.com/AOSSIE-Org/DebateAI/pull/139",
     repository: "https://github.com/AOSSIE-Org/DebateAI/tree/main",
@@ -80,7 +80,7 @@ export default function Contributions() {
           </div>
 
           <p className="text-sm text-[var(--soft)]">
-            Contributed to multiple open-source organizations with {totalMergedPullRequests} merged pull requests. Highlighted contirubutions are shown below.
+            Contributed to multiple open-source organizations with {totalMergedPullRequests} merged pull requests. Highlighted contributions are shown below.
           </p>
 
           {/* {mergedPullRequestsLink && (
