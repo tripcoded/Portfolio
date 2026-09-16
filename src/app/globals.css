@@ -67,3 +67,35 @@ section[id] {
 ::-webkit-scrollbar-thumb:hover {
   background: #22d3ee;
 }
+.aria-quick-prompts {
+  scrollbar-width: thin;
+  scrollbar-color: #06b6d4 transparent;
+}
+
+/* Chrome / Edge / Brave / Safari */
+.aria-quick-prompts::-webkit-scrollbar {
+  height: 8px;
+  background: transparent;
+}
+
+.aria-quick-prompts::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+  margin: 0 6px;
+}
+
+.aria-quick-prompts::-webkit-scrollbar-thumb {
+  background: #06b6d4;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.aria-quick-prompts::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+  background-clip: padding-box;
+}
+
+.aria-quick-prompts::-webkit-scrollbar-corner {
+  background: transparent;
+}

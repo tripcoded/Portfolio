@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import Education from "@/components/education";
 import Certificates from "@/components/Certificates";
 import Experience from "@/components/Experience";
+import AriaBot from "@/components/AriaBot";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       <Certificates />
       <Contact />
       <Footer />
+      <AriaBot />
     </main>
   );
 }
