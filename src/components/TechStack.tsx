@@ -1,122 +1,190 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import {
+  BrainCircuit,
+  Code2,
+  LayoutTemplate,
+  Server,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import Reveal from "@/components/Reveal";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
+import SpotlightCard from "@/components/SpotlightCard";
+import StrokeHeading from "@/components/StrokeHeading";
 
-const skills = [
-  "Python",
-  "C",
-  "Flask",
-  "TypeScript",
-  "Node.js",
-  "MongoDB",
-  "HTML",
-  "CSS",
-  "Git",
-  "Machine Learning",
-  "Artificial Intelligence",
-  "RAG",
-  
+type SkillGroup = {
+  index: string;
+  category: string;
+  summary: string;
+  icon: LucideIcon;
+  accent: string;
+  span: string;
+  items: string[];
+};
 
+const skillGroups: SkillGroup[] = [
+  {
+    index: "01",
+    category: "Languages",
+    summary: "Core foundations for systems & web apps",
+    icon: Code2,
+    accent: "#d8cef8",
+    span: "lg:col-span-2",
+    items: ["Python", "C", "JavaScript", "TypeScript"],
+  },
+  {
+    index: "02",
+    category: "Front-End",
+    summary: "Responsive, motion-rich user interfaces",
+    icon: LayoutTemplate,
+    accent: "#b794f6",
+    span: "lg:col-span-2",
+    items: [
+      "React",
+      "Next.js",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Responsive Design",
+    ],
+  },
+  {
+    index: "03",
+    category: "Backend & Data",
+    summary: "APIs, real-time sockets & persistence",
+    icon: Server,
+    accent: "#7dd3fc",
+    span: "lg:col-span-2",
+    items: ["Node.js", "FastAPI", "Flask", "MongoDB", "REST APIs", "WebSockets"],
+  },
+  {
+    index: "04",
+    category: "AI / ML & RAG",
+    summary: "Retrieval-augmented & LLM-powered intelligent pipelines",
+    icon: BrainCircuit,
+    accent: "#e4ee38",
+    span: "lg:col-span-3",
+    items: [
+      "RAG",
+      "LangChain",
+      "ChromaDB",
+      "LLM APIs",
+      "Google Gemini API",
+      "Groq",
+    ],
+  },
+  {
+    index: "05",
+    category: "Practices & Tools",
+    summary: "Problem solving, open-source workflows & shipping",
+    icon: Wrench,
+    accent: "#b794f6",
+    span: "lg:col-span-3",
+    items: [
+      "Data Structures & Algorithms",
+      "OOP",
+      "Git",
+      "GitHub",
+      "Code Reviews",
+      "Vercel",
+    ],
+  },
 ];
-
-const accentColors = [
-  "#22d3ee",
-  "#60a5fa",
-  "#4ade80",
-  "#f59e0b",
-  "#fb7185",
-  "#a78bfa",
-];
-
-function getAccent(index: number) {
-  return accentColors[index % accentColors.length];
-}
-
-function getFloatAnimation(index: number, reduceMotion: boolean) {
-  if (reduceMotion) {
-    return { scale: 1 };
-  }
-
-  const direction = index % 2 === 0 ? 1 : -1;
-
-  return {
-    x: [0, 4 * direction, -3 * direction, 0],
-    y: [0, -8, 4, 0],
-    rotate: [0, 1 * direction, -1 * direction, 0],
-  };
-}
-
-function getFloatTransition(index: number, reduceMotion: boolean) {
-  return {
-    duration: 7.2 + (index % 4) * 0.6,
-    repeat: reduceMotion ? 0 : Infinity,
-    delay: index * 0.08,
-    ease: "easeInOut" as const,
-  };
-}
 
 export default function TechStack() {
-  const shouldReduceMotion = useReducedMotion() ?? false;
-  const [active, setActive] = useState<string | null>(null);
-
   return (
-    <Reveal>
-      <section
-        id="tech-stack"
-        className="relative overflow-hidden bg-[var(--surface)] px-6 py-24 text-[var(--foreground)] md:px-20"
-      >
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-[-7rem] top-12 h-64 w-64 rounded-full bg-cyan-400/12 blur-[100px]" />
-          <div className="absolute bottom-[-6rem] right-[-4rem] h-64 w-64 rounded-full bg-sky-500/10 blur-[100px]" />
+    <section
+      id="tech-stack"
+      className="relative overflow-hidden bg-[var(--background)] px-6 py-28 text-[var(--foreground)] md:px-20"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-28 top-16 h-64 w-64 rounded-full bg-[var(--accent)]/10 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-10 h-64 w-64 rounded-full bg-[var(--highlight)]/8 blur-[120px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="mb-14 text-center">
+          <Reveal variant="up">
+            <div className="mb-3 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
+              <span className="kicker-pixel" />
+              <span>Tools &amp; Technologies</span>
+            </div>
+          </Reveal>
+
+          <StrokeHeading lines={["TECH STACK"]} className="mb-4" />
+
+          <ScrollTextReveal
+            text="Languages, frameworks, AI systems, and engineering practices aligned with my projects and resume."
+            className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--muted)] md:text-lg"
+            offset={["start 0.92", "end 0.7"]}
+          />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-5xl">
-          <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">
-            Tech Stack
-          </h2>
+        {/* Interactive Bento Grid with Spotlight + 3D Tilt */}
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {skillGroups.map((group, idx) => {
+            const Icon = group.icon;
 
-          <div className="flex flex-wrap items-center justify-center gap-5 md:gap-7">
-            {skills.map((skill, index) => {
-              const accent = getAccent(index);
-              const isActive = active === skill;
+            return (
+              <Reveal
+                key={group.category}
+                variant="up"
+                delay={idx * 0.06}
+                className={`h-full ${group.span}`}
+              >
+                <SpotlightCard className="group flex h-full flex-col rounded-2xl border border-[var(--line)] bg-[var(--card-elevated)] p-6">
+                  {/* Top row: Icon + watermark index */}
+                  <div className="mb-5 flex items-start justify-between gap-4">
+                    <span
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--card)] transition-transform duration-300 group-hover:scale-105"
+                      style={{ color: group.accent }}
+                    >
+                      <Icon size={20} strokeWidth={1.7} />
+                    </span>
 
-              return (
-                <motion.button
-                  key={skill}
-                  type="button"
-                  onClick={() => setActive(isActive ? null : skill)}
-                  onMouseEnter={() => setActive(skill)}
-                  onMouseLeave={() => setActive(null)}
-                  whileHover={{
-                    scale: 1.04,
-                    y: -4,
-                    boxShadow: `0 16px 32px ${accent}2b`,
-                  }}
-                  whileTap={{ scale: 0.97 }}
-                  animate={getFloatAnimation(index, shouldReduceMotion)}
-                  transition={getFloatTransition(index, shouldReduceMotion)}
-                  className="rounded-2xl border px-6 py-4 text-sm font-semibold tracking-[0.08em] transition-all duration-300 md:px-8 md:py-5 md:text-base"
-                  style={{
-                    borderColor: isActive ? accent : "var(--border)",
-                    color: isActive ? accent : "var(--foreground)",
-                    background: isActive
-                      ? `linear-gradient(135deg, ${accent}18, transparent), var(--card)`
-                      : "var(--card)",
-                    boxShadow: isActive
-                      ? `0 20px 50px ${accent}22`
-                      : "0 10px 30px rgba(15, 23, 42, 0.08)",
-                    backdropFilter: "blur(12px)",
-                  }}
-                >
-                  {skill}
-                </motion.button>
-              );
-            })}
-          </div>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-3xl font-bold tracking-tight text-[var(--foreground)]/10 transition-colors duration-300 group-hover:text-[var(--accent)]/40"
+                    >
+                      {group.index}
+                    </span>
+                  </div>
+
+                  {/* Category title & summary */}
+                  <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">
+                    {group.category}
+                  </h3>
+                  <p className="mt-1 mb-6 text-sm text-[var(--soft)]">
+                    {group.summary}
+                  </p>
+
+                  {/* Interactive skill pills */}
+                  <div className="mt-auto flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--muted)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/75 hover:bg-[var(--accent-soft)] hover:text-[var(--foreground)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full opacity-75"
+                          style={{ backgroundColor: group.accent }}
+                        />
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            );
+          })}
         </div>
-      </section>
-    </Reveal>
+      </div>
+    </section>
   );
 }

@@ -1,74 +1,141 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { GraduationCap } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
+import StrokeHeading from "@/components/StrokeHeading";
+
+const education = [
+  {
+    year: "2024 — 2028",
+    title: "B.Tech in Information Technology",
+    place: "IET Gorakhpur (DDU University)",
+    current: true,
+  },
+  {
+    year: "2022 — 2023",
+    title: "Class 12 – Science",
+    place: "Senior Secondary Education",
+  },
+  {
+    year: "2020 — 2021",
+    title: "Class 10",
+    place: "Secondary Education",
+  },
+];
 
 export default function Education() {
-  const education = [
-    {
-      year: "2024 – 2028",
-      title: "B.Tech in Information Technology",
-      place: "IET Gorakhpur (DDU University)",
-    },
-    {
-      year: "2022 – 2023",
-      title: "Class 12 – Science",
-      place: "Senior Secondary Education",
-    },
-    {
-      year: "2020 – 2021",
-      title: "Class 10",
-      place: "Secondary Education",
-    },
-  ];
+  const listRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion() ?? false;
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 0.78", "end 0.75"],
+  });
+
+  const spineScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    mass: 0.35,
+  });
 
   return (
-    <Reveal>
-      <section
-        id="education"
-        className="py-24 px-6 md:px-20 bg-[var(--surface)] text-[var(--foreground)]"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold mb-16 text-center">
-          Education
-        </h2>
-
-        <div className="relative max-w-4xl mx-auto">
-
-          {/* vertical line */}
-          <div className="absolute left-4 top-0 h-full w-[2px] bg-[var(--border)] md:left-1/2 md:-translate-x-1/2"></div>
-
-          {education.map((item, index) => (
-            <div
-              key={index}
-              className={`relative mb-16 flex pl-12 md:pl-0 ${
-                index % 2 === 0 ? "md:justify-start" : "md:justify-end"
-              }`}
-            >
-
-              {/* card */}
-              <div className="w-full md:w-[45%] border border-[var(--border)] rounded-xl p-6 hover:border-cyan-400 transition">
-
-                <p className="text-sm text-cyan-400 mb-2">
-                  {item.year}
-                </p>
-
-                <h3 className="text-xl font-semibold">
-                  {item.title}
-                </h3>
-
-                <p className="text-[var(--muted)] mt-1">
-                  {item.place}
-                </p>
-
-              </div>
-
-              {/* timeline dot */}
-              <span className="absolute left-4 top-7 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-[var(--surface)] bg-cyan-400 md:left-1/2"></span>
-
+    <section
+      id="education"
+      className="bg-[var(--background)] px-6 py-28 text-[var(--foreground)] md:px-20"
+    >
+      <div className="mx-auto max-w-2xl">
+        <div className="mb-14 text-center">
+          <Reveal variant="up">
+            <div className="mb-3 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
+              <span className="kicker-pixel" />
+              <span>Academic Background</span>
             </div>
-          ))}
+          </Reveal>
 
+          <StrokeHeading lines={["EDUCATION"]} className="mb-4" />
+
+          <ScrollTextReveal
+            text="Foundations in computer science, engineering, and analytical problem solving."
+            className="mx-auto max-w-lg text-base leading-relaxed text-[var(--muted)]"
+            offset={["start 0.92", "end 0.7"]}
+          />
         </div>
-      </section>
-    </Reveal>
+
+        <div ref={listRef} className="relative">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-6 left-[17px] top-4 w-[1.5px] bg-[var(--line)]"
+          />
+
+          <motion.div
+            aria-hidden="true"
+            style={{
+              scaleY: prefersReduced ? 1 : spineScaleY,
+              transformOrigin: "50% 0%",
+            }}
+            className="absolute bottom-6 left-[17px] top-4 w-[1.5px] bg-gradient-to-b from-[#b794f6] via-[#d8cef8] to-[#e4ee38] shadow-[0_0_10px_rgba(216,206,248,0.45)] will-change-transform"
+          />
+
+          <div className="space-y-10">
+            {education.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={prefersReduced ? false : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.75,
+                  delay: index * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative grid grid-cols-[36px_1fr] gap-5 md:gap-7"
+              >
+                <div className="relative z-10 flex justify-center pt-0.5">
+                  <span
+                    className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
+                      item.current
+                        ? "border-[var(--highlight)] bg-[var(--background)] text-[var(--highlight)] shadow-[0_0_18px_rgba(228,238,56,0.28)]"
+                        : "border-[var(--border)] bg-[var(--background)] text-[var(--muted)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent-bright)]"
+                    }`}
+                  >
+                    <GraduationCap size={15} strokeWidth={1.8} />
+                  </span>
+                </div>
+
+                <div
+                  className={
+                    index < education.length - 1
+                      ? "border-b border-[var(--line)] pb-8"
+                      : ""
+                  }
+                >
+                  <div className="mb-1.5 flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--accent)]">
+                      {item.year}
+                    </span>
+                    {item.current && (
+                      <span className="rounded-full bg-[var(--highlight)] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#17151a]">
+                        Pursuing
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="text-xl font-semibold tracking-tight">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-1 text-sm text-[var(--muted)]">
+                    {item.place}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

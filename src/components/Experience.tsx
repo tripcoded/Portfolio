@@ -1,5 +1,11 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { BriefcaseBusiness, Code2, Megaphone, Sparkles } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { BriefcaseBusiness, CalendarDays, MapPin } from "lucide-react";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
+import StrokeHeading from "@/components/StrokeHeading";
 
 type ExperienceItem = {
   role: string;
@@ -7,18 +13,22 @@ type ExperienceItem = {
   period: string;
   location: string;
   current?: boolean;
+  icon: "briefcase" | "code" | "sparkles" | "megaphone";
   highlights: string[];
   tags: string[];
 };
 
 // Add, remove, reorder, or edit experience entries here.
+// The yellow "CURRENT" badge updates automatically if `period` includes
+// "Present" (or "Current" / "Ongoing" / "Now"). You can also override it
+// explicitly with `current: true` or `current: false`.
 const experiences: ExperienceItem[] = [
   {
     role: "Technical Coordinator",
     organization: "IET TechSphere",
-    period: "2026 - Present",
+    period: "2026 — Present",
     location: "IET Gorakhpur",
-    current: true,
+    icon: "sparkles",
     highlights: [
       "Coordinate technical initiatives for the college's technical community and support student-led technical activities.",
       "Help with planning, collaboration, and execution across projects, events, and team workflows.",
@@ -28,8 +38,9 @@ const experiences: ExperienceItem[] = [
   {
     role: "Web Development Internship",
     organization: "InAmigos",
-    period: "May 2026 - May 2026",
+    period: "May 2026",
     location: "Remote",
+    icon: "briefcase",
     highlights: [
       "Developed a web platform prototype for the foundation using React and Java.",
       "Collaborated with the team to develop and refine platform features and user-interface components.",
@@ -38,9 +49,10 @@ const experiences: ExperienceItem[] = [
   },
   {
     role: "Open-Source Contribution",
-    organization: "GSSoC 2026, ArduPilot, AOSSIE, EWoC",
+    organization: "GSSoC 2026 · ArduPilot · AOSSIE · EWoC",
     period: "2026",
     location: "Remote",
+    icon: "code",
     highlights: [
       "Contributed to open-source software projects through Git and GitHub, collaborating with maintainers and community members on development tasks.",
       "Successfully merged pull requests in repositories such as ArduPilot and AOSSIE, contributing to real-world software development projects.",
@@ -51,8 +63,9 @@ const experiences: ExperienceItem[] = [
   {
     role: "Campus Ambassador",
     organization: "eDC IIT Delhi",
-    period: "December 2025 - February 2026",
-    location: "Delhi, Remote",
+    period: "Dec 2025 — Feb 2026",
+    location: "Delhi · Remote",
+    icon: "megaphone",
     highlights: [
       "Represented Entrepreneurship Development Cell (eDC), IIT Delhi, as a Campus Ambassador, promoting entrepreneurship initiatives and increasing student participation through targeted outreach and engagement campaigns.",
     ],
@@ -60,93 +73,185 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
+function isExperienceCurrent(experience: ExperienceItem) {
+  if (typeof experience.current === "boolean") {
+    return experience.current;
+  }
+  return /\b(present|current|ongoing|now)\b/i.test(experience.period);
+}
+
+function NodeIcon({ kind }: { kind: ExperienceItem["icon"] }) {
+  const props = { size: 15, strokeWidth: 1.8 };
+  switch (kind) {
+    case "sparkles":
+      return <Sparkles {...props} />;
+    case "code":
+      return <Code2 {...props} />;
+    case "megaphone":
+      return <Megaphone {...props} />;
+    default:
+      return <BriefcaseBusiness {...props} />;
+  }
+}
+
 export default function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion() ?? false;
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 0.75", "end 0.72"],
+  });
+
+  const spineScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    mass: 0.35,
+  });
+
   return (
-    <Reveal>
-      <section
-        id="experience"
-        className="bg-[var(--surface)] px-6 py-24 text-[var(--foreground)] md:px-20"
-      >
-        <div className="mx-auto max-w-5xl">
-          <h2 className="mb-4 text-center text-3xl font-bold md:text-4xl">
-            Experience
-          </h2>
+    <section
+      id="experience"
+      className="bg-[var(--surface)] px-6 py-28 text-[var(--foreground)] md:px-20"
+    >
+      <div className="mx-auto max-w-2xl">
+        <div className="mb-14 text-center">
+          <Reveal variant="up">
+            <div className="mb-3 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
+              <span className="kicker-pixel" />
+              <span>Journey &amp; Roles</span>
+            </div>
+          </Reveal>
 
-          <p className="mx-auto mb-14 max-w-3xl text-center text-[var(--muted)]">
-            Roles, internships, community work, and technical coordination
-            experience.
-          </p>
+          <StrokeHeading lines={["EXPERIENCE"]} className="mb-4" />
 
-          <div className="relative">
-            <div className="absolute left-4 top-0 h-full w-[2px] bg-[var(--border)] lg:left-1/2 lg:-translate-x-1/2" />
+          <ScrollTextReveal
+            text="Roles, internships, community work, and technical coordination along the way."
+            className="mx-auto max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg"
+            offset={["start 0.92", "end 0.7"]}
+          />
+        </div>
 
-            <div className="space-y-10">
-              {experiences.map((experience, index) => (
-                <article
+        {/* Subtle single-column editorial spine (no heavy alternating boxes) */}
+        <div ref={timelineRef} className="relative">
+          {/* Base hairline track */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-8 left-[17px] top-4 w-[1.5px] bg-[var(--line)]"
+          />
+
+          {/* Scroll-scrubbed glowing progress fill */}
+          <motion.div
+            aria-hidden="true"
+            style={{
+              scaleY: prefersReduced ? 1 : spineScaleY,
+              transformOrigin: "50% 0%",
+            }}
+            className="absolute bottom-8 left-[17px] top-4 w-[1.5px] bg-gradient-to-b from-[#b794f6] via-[#d8cef8] to-[#e4ee38] shadow-[0_0_12px_rgba(216,206,248,0.5)] will-change-transform"
+          />
+
+          <div className="space-y-12">
+            {experiences.map((experience, index) => {
+              const isCurrent = isExperienceCurrent(experience);
+
+              return (
+                <motion.article
                   key={`${experience.role}-${experience.organization}`}
-                  className={`relative pl-12 lg:flex lg:pl-0 ${
-                    index % 2 === 0 ? "lg:justify-start" : "lg:justify-end"
-                  }`}
+                  initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.75,
+                    delay: Math.min(index, 4) * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group relative grid grid-cols-[36px_1fr] gap-5 md:gap-7"
                 >
-                  <span className="absolute left-4 top-7 h-4 w-4 -translate-x-1/2 rounded-full border-4 border-[var(--surface)] bg-cyan-400 lg:left-1/2" />
+                  {/* Node marker */}
+                  <div className="relative z-10 flex justify-center pt-0.5">
+                    <motion.span
+                      initial={prefersReduced ? false : { scale: 0.85, opacity: 0.5 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.08,
+                        ease: [0.2, 0.9, 0.3, 1.4],
+                      }}
+                      className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${isCurrent
+                          ? "border-[var(--highlight)] bg-[var(--surface)] text-[var(--highlight)] shadow-[0_0_22px_rgba(228,238,56,0.32)]"
+                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent-bright)] group-hover:shadow-[0_0_18px_rgba(183,148,246,0.28)]"
+                        }`}
+                    >
+                      <NodeIcon kind={experience.icon} />
+                    </motion.span>
+                  </div>
 
-                  <div className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400 lg:w-[46%]">
-                    <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <div className="mb-2 flex items-center gap-2 text-sm text-cyan-400">
-                          <BriefcaseBusiness size={16} />
-                          <span>{experience.organization}</span>
-                        </div>
+                  {/* Borderless editorial entry */}
+                  <div
+                    className={
+                      index < experiences.length - 1
+                        ? "border-b border-[var(--line)] pb-10"
+                        : "pb-2"
+                    }
+                  >
+                    <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--accent)]">
+                        {experience.period}
+                      </span>
 
-                        <h3 className="text-xl font-semibold">
-                          {experience.role}
-                        </h3>
-                      </div>
+                      <span className="text-[var(--soft)]" aria-hidden="true">
+                        ·
+                      </span>
 
-                      {experience.current && (
-                        <span className="rounded-md bg-cyan-500 px-3 py-1 text-xs font-semibold text-black">
+                      <span className="font-mono text-xs text-[var(--soft)]">
+                        {experience.location}
+                      </span>
+
+                      {isCurrent && (
+                        <span className="rounded-full bg-[var(--highlight)] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#17151a]">
                           Current
                         </span>
                       )}
                     </div>
 
-                    <div className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--soft)]">
-                      <span className="inline-flex items-center gap-2">
-                        <CalendarDays size={15} />
-                        {experience.period}
-                      </span>
-                      <span className="inline-flex items-center gap-2">
-                        <MapPin size={15} />
-                        {experience.location}
-                      </span>
-                    </div>
+                    <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)] md:text-[22px]">
+                      {experience.role}
+                    </h3>
 
-                    <ul className="space-y-3 text-[var(--muted)]">
+                    <p className="mt-0.5 text-sm font-medium text-[var(--muted)]">
+                      {experience.organization}
+                    </p>
+
+                    <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-[var(--muted)]">
                       {experience.highlights.map((highlight) => (
                         <li key={highlight} className="flex gap-3">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.58rem] h-1.5 w-1.5 shrink-0 rounded-[1.5px] bg-[var(--highlight)]/85"
+                          />
                           <span>{highlight}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="mt-6 flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap gap-2">
                       {experience.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md bg-[var(--card)] px-3 py-1 text-sm text-[var(--muted)]"
+                          className="rounded-full border border-[var(--line)] px-3 py-1 text-xs text-[var(--soft)] transition-colors duration-200 group-hover:border-[var(--border)] group-hover:text-[var(--muted)]"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                </article>
-              ))}
-            </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
-      </section>
-    </Reveal>
+      </div>
+    </section>
   );
 }

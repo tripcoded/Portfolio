@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Bot,
   ExternalLink,
   Send,
   Sparkles,
@@ -37,16 +36,31 @@ const portfolio = {
   skills: [
     "Python",
     "C",
-    "Flask",
+    "JavaScript",
     "TypeScript",
+    "React",
+    "Next.js",
+    "HTML5",
+    "CSS3",
+    "Tailwind CSS",
     "Node.js",
+    "FastAPI",
+    "Flask",
     "MongoDB",
-    "HTML",
-    "CSS",
-    "Git",
-    "Machine Learning",
-    "Artificial Intelligence",
+    "REST APIs",
+    "WebSockets",
     "RAG",
+    "LangChain",
+    "ChromaDB",
+    "LLM APIs",
+    "Google Gemini API",
+    "Groq",
+    "Data Structures & Algorithms",
+    "OOP",
+    "Git",
+    "GitHub",
+    "Code Reviews",
+    "Vercel",
   ],
 
   experience: [
@@ -480,16 +494,17 @@ export default function AriaBot() {
             role="dialog"
             aria-modal="false"
             aria-labelledby="aria-bot-title"
-            className="fixed bottom-24 right-4 z-[60] flex h-[min(620px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[410px] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-slate-950/35 sm:right-6"
+            data-lenis-prevent
+            className="fixed bottom-24 right-4 z-[60] flex h-[min(620px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[410px] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] shadow-2xl shadow-black/45 sm:right-6"
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--surface-strong)] px-4 py-3">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--line)] bg-[var(--surface)] px-4 py-3">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-cyan-400/70 bg-black">
+                <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[var(--accent)]/60 bg-[var(--surface-strong)]">
                   <Image
                     src="/Aria-bot.ico"
                     alt="Aria-Bot"
@@ -503,13 +518,13 @@ export default function AriaBot() {
                 <div className="min-w-0">
                   <h2
                     id="aria-bot-title"
-                    className="flex items-center gap-2 text-base font-semibold"
+                    className="flex items-center gap-2 text-base font-semibold text-[var(--foreground)]"
                   >
                     Aria-Bot
-                    <Sparkles size={15} className="text-cyan-400" />
+                    <Sparkles size={15} className="text-[var(--highlight)]" />
                   </h2>
 
-                  <p className="truncate text-xs text-[var(--soft)]">
+                  <p className="truncate font-mono text-[11px] text-[var(--soft)]">
                     Welcome to Om&apos;s Portfolio!
                   </p>
                 </div>
@@ -521,7 +536,7 @@ export default function AriaBot() {
                   stopCurrentVoice();
                   setIsOpen(false);
                 }}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-cyan-400 hover:text-cyan-400"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent-bright)]"
                 aria-label="Close Aria-Bot"
               >
                 <X size={17} />
@@ -529,7 +544,10 @@ export default function AriaBot() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            <div
+              data-lenis-prevent
+              className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+            >
               {messages.map((message) => (
                 <div
                   key={message.id}
@@ -542,8 +560,8 @@ export default function AriaBot() {
                   <div
                     className={`max-w-[88%] whitespace-pre-line rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       message.role === "user"
-                        ? "bg-cyan-500 text-black"
-                        : "border border-[var(--border)] bg-[var(--background)]/40 text-[var(--foreground)]"
+                        ? "bg-[var(--highlight)] font-medium text-[#17151a]"
+                        : "border border-[var(--line)] bg-[var(--card-elevated)] text-[var(--foreground)]"
                     }`}
                   >
                     {message.content}
@@ -553,7 +571,7 @@ export default function AriaBot() {
             </div>
 
             {/* Input area */}
-            <div className="border-t border-[var(--border)] px-4 py-3">
+            <div className="border-t border-[var(--line)] bg-[var(--surface)]/60 px-4 py-3">
               {/* Quick prompts */}
               <div className="aria-quick-prompts mb-3 flex gap-2 overflow-x-auto rounded-full pb-1">
                 {quickPrompts.map((prompt) => (
@@ -561,7 +579,7 @@ export default function AriaBot() {
                     key={prompt}
                     type="button"
                     onClick={() => submitQuestion(prompt)}
-                    className="shrink-0 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)] transition hover:border-cyan-400 hover:text-cyan-400"
+                    className="shrink-0 rounded-full border border-[var(--line)] bg-[var(--card-elevated)] px-3 py-1.5 text-xs text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent-bright)]"
                   >
                     {prompt}
                   </button>
@@ -597,7 +615,7 @@ export default function AriaBot() {
                       }
                     }}
                     rows={1}
-                    className="max-h-28 min-h-11 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)]/40 px-3 py-3 text-sm text-[var(--foreground)] outline-none transition placeholder:text-[var(--soft)] focus:border-cyan-400"
+                    className="max-h-28 min-h-11 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--card-elevated)] px-3 py-3 text-sm text-[var(--foreground)] outline-none transition placeholder:text-[var(--soft)] focus:border-[var(--accent)]"
                     placeholder="Ask about Om..."
                   />
                 </div>
@@ -605,7 +623,7 @@ export default function AriaBot() {
                 {/* Send */}
                 <button
                   type="submit"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500 text-black transition hover:bg-cyan-400"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--highlight)] text-[#17151a] transition hover:brightness-95"
                   aria-label="Send message"
                   title="Send"
                 >
@@ -632,7 +650,7 @@ export default function AriaBot() {
                       return nextValue;
                     });
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)] transition hover:border-cyan-400 hover:text-cyan-400"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card-elevated)] px-3 py-1.5 text-xs text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent-bright)]"
                   aria-label={
                     voiceReplies
                       ? "Turn Aria voice off"
@@ -665,10 +683,10 @@ export default function AriaBot() {
 
           setIsOpen((current) => !current);
         }}
-        className="fixed bottom-5 right-4 z-[61] flex h-16 w-16 items-center justify-center rounded-full border border-cyan-400 bg-black shadow-2xl shadow-cyan-500/25 transition hover:-translate-y-1 hover:shadow-cyan-500/40 sm:right-6"
+        className="fixed bottom-5 right-4 z-[61] flex h-16 w-16 items-center justify-center rounded-full border border-[var(--accent)]/80 bg-[var(--surface-strong)] shadow-2xl shadow-[rgba(183,148,246,0.22)] transition hover:-translate-y-1 hover:border-[var(--highlight)] hover:shadow-[0_14px_34px_rgba(183,148,246,0.34)] sm:right-6"
         aria-label={isOpen ? "Close Aria-Bot" : "Open Aria-Bot"}
       >
-        <span className="absolute -inset-1 rounded-full border border-cyan-400/30" />
+        <span className="absolute -inset-1 rounded-full border border-[var(--accent)]/30" />
 
         <span className="relative h-14 w-14 overflow-hidden rounded-full">
           <Image
@@ -680,18 +698,12 @@ export default function AriaBot() {
             priority={false}
           />
         </span>
-
-        {!isOpen ? (
-          <span className="absolute -left-2 -top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-cyan-500 text-black">
-            <Bot size={15} />
-          </span>
-        ) : null}
       </button>
 
       {/* Contact shortcut */}
       <a
         href="#contact"
-        className="fixed bottom-5 right-24 z-[60] hidden items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--muted)] shadow-xl transition hover:border-cyan-400 hover:text-cyan-400 md:flex"
+        className="fixed bottom-5 right-24 z-[60] hidden items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card-elevated)] px-4 py-3 text-sm text-[var(--muted)] shadow-xl transition hover:border-[var(--accent)] hover:text-[var(--accent-bright)] md:flex"
       >
         Contact
         <ExternalLink size={14} />

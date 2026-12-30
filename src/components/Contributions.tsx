@@ -1,6 +1,9 @@
 "use client";
 
 import Reveal from "@/components/Reveal";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
+import SpotlightCard from "@/components/SpotlightCard";
+import StrokeHeading from "@/components/StrokeHeading";
 import { ExternalLink, GitPullRequest } from "lucide-react";
 
 type Contribution = {
@@ -14,9 +17,7 @@ type Contribution = {
 };
 
 const totalMergedPullRequests = 8;
-// const mergedPullRequestsLink = "https://github.com/pulls/authored?q=is%3Apr+author%3A%40me+state%3Aclosed+archived%3Afalse+sort%3Aupdated-desc";
 
-// Add, remove, or reorder contribution cards by editing this array.
 const contributions: Contribution[] = [
   {
     title: "Debate AI",
@@ -45,121 +46,108 @@ const contributions: Contribution[] = [
     description:
       "Implemented input validation and contextual error handling for the career search feature, preventing invalid queries and enhancing user experience through meaningful feedback and search guidance.",
     tech: ["Open Source", "Git", "GitHub", "Workflow", "JWT", "Authentication"],
-    pullRequest: "https://github.com/ABHIJEET-0001/AI-Powered-Career-Advice-/pull/191",
+    pullRequest:
+      "https://github.com/ABHIJEET-0001/AI-Powered-Career-Advice-/pull/191",
     repository: "https://github.com/ABHIJEET-0001/AI-Powered-Career-Advice-",
   },
-  
 ];
 
 export default function Contributions() {
   return (
-    <Reveal>
-      <section
-        id="contributions"
-        className="bg-[var(--surface)] px-6 py-24 text-[var(--foreground)] md:px-20"
-      >
-        <h2 className="mb-4 text-center text-3xl font-bold md:text-4xl">
-          Open Source Contributions
-        </h2>
+    <section
+      id="contributions"
+      className="bg-[var(--surface)] px-6 py-28 text-[var(--foreground)] md:px-20"
+    >
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12 text-center">
+          <Reveal variant="up">
+            <div className="mb-3 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
+              <span className="kicker-pixel" />
+              <span>Community Work</span>
+            </div>
+          </Reveal>
 
-        <p className="mx-auto mb-6 max-w-3xl text-center text-[var(--muted)]">
-          Contributions to community projects through pull requests, issue
-          fixes, code reviews, and collaborative development.
-        </p>
+          <StrokeHeading
+            lines={["OPEN SOURCE"]}
+            ariaLabel="Open Source Contributions"
+            className="mb-4"
+          />
 
-        <div className="mx-auto mb-12 flex max-w-4xl flex-col items-center gap-4 text-center">
-          <div className="flex flex-wrap justify-center gap-3">
-            {[].map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md bg-[var(--card)] px-3 py-1 text-sm text-[var(--muted)]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <p className="text-sm text-[var(--soft)]">
-            Contributed to multiple open-source organizations with {totalMergedPullRequests} merged pull requests. Highlighted contributions are shown below.
-          </p>
-
-          {/* {mergedPullRequestsLink && (
-            <a
-              href={mergedPullRequestsLink}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm transition hover:border-cyan-400"
-            >
-              <GitPullRequest size={16} />
-              View All Merged PRs
-            </a>
-          )} */}
+          <ScrollTextReveal
+            text={`Contributed to multiple open-source organizations with ${totalMergedPullRequests} merged pull requests through fixes, reviews, and collaborative workflows.`}
+            className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--muted)]"
+            offset={["start 0.92", "end 0.7"]}
+          />
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {contributions.map((contribution, index) => (
-            <div
-              key={index}
-              className="flex h-full flex-col rounded-xl border border-[var(--border)] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-400"
+            <Reveal
+              key={contribution.title}
+              variant="up"
+              delay={index * 0.08}
+              className="h-full"
             >
-              <p className="mb-2 text-sm text-cyan-400">
-                {contribution.date}
-              </p>
+              <SpotlightCard className="flex h-full flex-col rounded-2xl border border-[var(--line)] bg-[var(--card-elevated)] p-6 transition duration-300 hover:-translate-y-1">
+                <p className="mb-2 font-mono text-xs uppercase tracking-[0.1em] text-[var(--accent)]">
+                  {contribution.date}
+                </p>
 
-              <h3 className="mb-2 text-xl font-semibold">
-                {contribution.title}
-              </h3>
+                <h3 className="mb-1 text-xl font-semibold tracking-tight">
+                  {contribution.title}
+                </h3>
 
-              <p className="mb-4 text-sm text-[var(--soft)]">
-                {contribution.organization}
-              </p>
+                <p className="mb-4 text-sm text-[var(--soft)]">
+                  {contribution.organization}
+                </p>
 
-              <p className="mb-5 text-[var(--muted)]">
-                {contribution.description}
-              </p>
+                <p className="mb-5 text-[15px] leading-relaxed text-[var(--muted)]">
+                  {contribution.description}
+                </p>
 
-              <div className="mb-6 flex flex-wrap gap-2">
-                {contribution.tech.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-md bg-[var(--card)] px-3 py-1 text-sm text-[var(--muted)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-              {(contribution.pullRequest || contribution.repository) && (
-                <div className="mt-auto flex flex-wrap gap-3">
-                  {contribution.pullRequest && (
-                    <a
-                      href={contribution.pullRequest}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm transition hover:border-cyan-400"
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {contribution.tech.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-[var(--line)] px-3 py-1 text-xs text-[var(--muted)]"
                     >
-                      <GitPullRequest size={16} />
-                      Pull Request
-                    </a>
-                  )}
-
-                  {contribution.repository && (
-                    <a
-                      href={contribution.repository}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 text-sm text-black transition hover:bg-cyan-400"
-                    >
-                      <ExternalLink size={16} />
-                      Repository
-                    </a>
-                  )}
+                      {item}
+                    </span>
+                  ))}
                 </div>
-              )}
-            </div>
+
+                {(contribution.pullRequest || contribution.repository) && (
+                  <div className="mt-auto flex flex-wrap gap-3">
+                    {contribution.pullRequest && (
+                      <a
+                        href={contribution.pullRequest}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-2 text-sm transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      >
+                        <GitPullRequest size={15} />
+                        Pull Request
+                      </a>
+                    )}
+
+                    {contribution.repository && (
+                      <a
+                        href={contribution.repository}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[var(--highlight)] px-4 py-2 text-sm font-semibold text-[#17151a] transition hover:brightness-95"
+                      >
+                        <ExternalLink size={15} />
+                        Repository
+                      </a>
+                    )}
+                  </div>
+                )}
+              </SpotlightCard>
+            </Reveal>
           ))}
         </div>
-      </section>
-    </Reveal>
+      </div>
+    </section>
   );
 }

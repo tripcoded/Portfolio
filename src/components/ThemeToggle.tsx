@@ -11,7 +11,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="p-2 rounded-lg border border-[var(--border)] hover:border-cyan-400 transition"
+      className="rounded-full border border-[var(--border)] p-2 transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
     >
       {isDark ? <Sun size={18} /> : <Moon size={18} />}

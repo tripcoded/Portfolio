@@ -1,35 +1,25 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 
+/**
+ * Subtle editorial fade entrance (softer and quicker than the original 5-strip wipe).
+ */
 export default function PageReveal() {
+  const prefersReduced = useReducedMotion() ?? false;
   const [show, setShow] = useState(true);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setShow(false), 1200);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (!show) return null;
-
-  const strips = Array.from({ length: 5 });
+  if (!show || prefersReduced) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex pointer-events-none">
-      {strips.map((_, i) => (
-        <motion.div
-          key={i}
-          initial={{ y: "-100%" }}
-          animate={{ y: "100%" }}
-          transition={{
-            duration: 0.9,
-            delay: i * 0.08,
-            ease: "easeInOut",
-          }}
-          className="flex-1 h-full bg-gradient-to-b from-cyan-400 via-cyan-500 to-cyan-600"
-        />
-      ))}
-    </div>
+    <motion.div
+      aria-hidden="true"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 0 }}
+      transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+      onAnimationComplete={() => setShow(false)}
+      className="pointer-events-none fixed inset-0 z-[9999] bg-[var(--background)]"
+    />
   );
 }

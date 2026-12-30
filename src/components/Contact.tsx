@@ -1,8 +1,11 @@
 "use client";
 
 import Reveal from "@/components/Reveal";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
+import SpotlightCard from "@/components/SpotlightCard";
+import StrokeHeading from "@/components/StrokeHeading";
 import { AnimatePresence, motion } from "framer-motion";
-import { Github, Instagram, Linkedin, Mail, Twitter, X, } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail, Twitter, X } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
 
 type Status =
@@ -83,7 +86,10 @@ export default function Contact() {
         body: JSON.stringify(payload),
       });
 
-      const data = (await response.json()) as { error?: string; message?: string };
+      const data = (await response.json()) as {
+        error?: string;
+        message?: string;
+      };
 
       if (!response.ok) {
         throw new Error(data.error ?? "Message could not be sent.");
@@ -97,7 +103,8 @@ export default function Contact() {
     } catch (error) {
       setStatus({
         type: "error",
-        message: error instanceof Error ? error.message : "Message could not be sent.",
+        message:
+          error instanceof Error ? error.message : "Message could not be sent.",
       });
     } finally {
       setIsSubmitting(false);
@@ -105,59 +112,82 @@ export default function Contact() {
   }
 
   return (
-    <Reveal>
-      <section
-        id="contact"
-        className="bg-[var(--surface)] px-6 py-24 text-[var(--foreground)] md:px-20"
-      >
-        <div className="mx-auto max-w-5xl">
-          <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">
-            Have an Idea?{" "}
-            <span className="text-cyan-400">Let&apos;s Build It Together.</span>
-          </h2>
+    <section
+      id="contact"
+      className="bg-[var(--background)] px-6 py-28 text-[var(--foreground)] md:px-20"
+    >
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-14 text-center">
+          <Reveal variant="up">
+            <div className="mb-3 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
+              <span className="kicker-pixel" />
+              <span>Say Hello</span>
+            </div>
+          </Reveal>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="rounded-xl border border-[var(--border)] p-8 transition hover:border-cyan-400">
-              <h3 className="mb-4 text-xl font-semibold">Get in Touch</h3>
+          <StrokeHeading
+            lines={["LET'S BUILD TOGETHER"]}
+            ariaLabel="Have an idea? Let's build it together."
+            className="mb-4"
+          />
+
+          <ScrollTextReveal
+            text="Open to internships, freelance projects, open-source collaborations, and conversations about AI and engineering."
+            className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--muted)]"
+            offset={["start 0.96", "end 0.8"]}
+          />
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Reveal variant="up" delay={0}>
+            <SpotlightCard className="h-full rounded-2xl border border-[var(--line)] bg-[var(--card-elevated)] p-8 transition duration-300 hover:-translate-y-1">
+              <h3 className="mb-4 text-xl font-semibold tracking-tight">
+                Get in Touch
+              </h3>
 
               <p className="mb-6 text-[var(--muted)]">
-                Interested in working together or discussing a project? Feel free to reach out.
+                Interested in working together or discussing a project? Feel
+                free to reach out.
               </p>
 
               <div className="flex flex-col items-start gap-4">
                 <button
                   type="button"
                   onClick={() => setIsPanelOpen(true)}
-                  className="inline-flex items-center justify-center gap-3 rounded-lg border border-[var(--border)] px-5 py-3 transition hover:border-cyan-400"
+                  className="inline-flex items-center justify-center gap-3 rounded-full bg-[var(--highlight)] px-6 py-3 text-sm font-semibold text-[#17151a] transition hover:brightness-95"
                 >
-                  <Mail size={18} />
+                  <Mail size={17} />
                   Send a Message
                 </button>
 
                 <a
                   href="mailto:omabhishektripathi@gmail.com"
-                  className="text-sm text-[var(--muted)] transition hover:text-cyan-400"
+                  className="text-sm text-[var(--muted)] transition hover:text-[var(--accent)]"
                 >
                   Prefer email? Open your mail app
                 </a>
               </div>
-            </div>
+            </SpotlightCard>
+          </Reveal>
 
-            <div className="rounded-xl border border-[var(--border)] p-8 transition hover:border-cyan-400">
-              <h3 className="mb-4 text-xl font-semibold">Connect With Me</h3>
+          <Reveal variant="up" delay={0.08}>
+            <SpotlightCard className="h-full rounded-2xl border border-[var(--line)] bg-[var(--card-elevated)] p-8 transition duration-300 hover:-translate-y-1">
+              <h3 className="mb-4 text-xl font-semibold tracking-tight">
+                Connect With Me
+              </h3>
 
               <p className="mb-6 text-[var(--muted)]">
                 You can also find me on these platforms.
               </p>
 
-              <div className="flex flex-wrap gap-6 text-[var(--muted)]">
+              <div className="flex flex-wrap gap-5 text-[var(--muted)]">
                 <a
                   href="https://github.com/tripcoded"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 transition hover:text-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10"
+                  className="flex items-center gap-2 text-sm transition hover:text-[var(--accent)]"
                 >
-                  <Github size={20} />
+                  <Github size={18} />
                   GitHub
                 </a>
 
@@ -165,9 +195,9 @@ export default function Contact() {
                   href="https://www.linkedin.com/in/omabhishektripathi/"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 transition hover:text-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10"
+                  className="flex items-center gap-2 text-sm transition hover:text-[var(--accent)]"
                 >
-                  <Linkedin size={20} />
+                  <Linkedin size={18} />
                   LinkedIn
                 </a>
 
@@ -175,9 +205,9 @@ export default function Contact() {
                   href="https://www.instagram.com/omabhishektripathi/"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 transition hover:text-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10"
+                  className="flex items-center gap-2 text-sm transition hover:text-[var(--accent)]"
                 >
-                  <Instagram size={20} />
+                  <Instagram size={18} />
                   Instagram
                 </a>
 
@@ -185,9 +215,9 @@ export default function Contact() {
                   href="https://x.com/OmTripathi64609"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 transition hover:text-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10"
+                  className="flex items-center gap-2 text-sm transition hover:text-[var(--accent)]"
                 >
-                  <Twitter size={20} />
+                  <Twitter size={18} />
                   X
                 </a>
 
@@ -195,137 +225,147 @@ export default function Contact() {
                   href="https://discord.com/users/omabhitripathi"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2 transition hover:text-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10"
+                  className="flex items-center gap-2 text-sm transition hover:text-[var(--accent)]"
                 >
-                  <DiscordIcon className="h-5 w-5" />
+                  <DiscordIcon className="h-[18px] w-[18px]" />
                   Discord
                 </a>
               </div>
-            </div>
-          </div>
+            </SpotlightCard>
+          </Reveal>
         </div>
+      </div>
 
-        <AnimatePresence>
-          {isPanelOpen ? (
-            <>
-              <motion.button
-                type="button"
-                aria-label="Close message panel"
-                className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-md"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setIsPanelOpen(false)}
-              />
+      <AnimatePresence>
+        {isPanelOpen ? (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close message panel"
+              className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-md"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsPanelOpen(false)}
+            />
 
-              <motion.div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="contact-panel-title"
-                className="fixed inset-x-4 bottom-4 z-50 max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl shadow-slate-950/40 sm:inset-x-8 md:inset-y-8 md:left-1/2 md:w-full md:max-w-2xl md:-translate-x-1/2 md:p-8"
-                initial={{ opacity: 0, y: 24, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 24, scale: 0.98 }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <div>
-                    <h3
-                      id="contact-panel-title"
-                      className="text-2xl font-semibold text-[var(--foreground)]"
-                    >
-                      Send a Message
-                    </h3>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setIsPanelOpen(false)}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-cyan-400 hover:text-cyan-400"
-                    aria-label="Close message panel"
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="contact-panel-title"
+              data-lenis-prevent
+              className="fixed inset-x-4 bottom-4 z-50 max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl shadow-slate-950/40 sm:inset-x-8 md:inset-y-8 md:left-1/2 md:w-full md:max-w-2xl md:-translate-x-1/2 md:p-8"
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 24, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <div>
+                  <h3
+                    id="contact-panel-title"
+                    className="text-2xl font-semibold text-[var(--foreground)]"
                   >
-                    <X size={18} />
+                    Send a Message
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsPanelOpen(false)}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  aria-label="Close message panel"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <form onSubmit={handleSubmit} className="grid gap-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="sr-only" htmlFor="contact-name">
+                    Your name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={(event) =>
+                      setForm((current) => ({
+                        ...current,
+                        name: event.target.value,
+                      }))
+                    }
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)]/40 px-4 py-3 text-[var(--foreground)] outline-none transition placeholder:text-[var(--soft)] focus:border-[var(--accent)]"
+                    placeholder="Name"
+                    maxLength={80}
+                  />
+
+                  <label className="sr-only" htmlFor="contact-email">
+                    Your email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={(event) =>
+                      setForm((current) => ({
+                        ...current,
+                        email: event.target.value,
+                      }))
+                    }
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)]/40 px-4 py-3 text-[var(--foreground)] outline-none transition placeholder:text-[var(--soft)] focus:border-[var(--accent)]"
+                    placeholder="Email"
+                    maxLength={120}
+                  />
+                </div>
+
+                <label className="sr-only" htmlFor="contact-message">
+                  Your message
+                </label>
+                <textarea
+                  id="contact-message"
+                  value={form.message}
+                  onChange={(event) =>
+                    setForm((current) => ({
+                      ...current,
+                      message: event.target.value,
+                    }))
+                  }
+                  className="min-h-40 w-full rounded-xl border border-[var(--border)] bg-[var(--background)]/40 px-4 py-3 text-[var(--foreground)] outline-none transition placeholder:text-[var(--soft)] focus:border-[var(--accent)]"
+                  placeholder="Message"
+                  maxLength={2000}
+                />
+
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center gap-3 rounded-full bg-[var(--highlight)] px-6 py-2.5 text-sm font-semibold text-[#17151a] transition hover:brightness-95 disabled:opacity-60"
+                  >
+                    {isSubmitting ? "Sending..." : "Send"}
                   </button>
                 </div>
 
-                <form onSubmit={handleSubmit} className="grid gap-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="sr-only" htmlFor="contact-name">
-                      Your name
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      autoComplete="name"
-                      value={form.name}
-                      onChange={(event) =>
-                        setForm((current) => ({ ...current, name: event.target.value }))
-                      }
-                      className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)]/30 px-4 py-3 text-[var(--foreground)] outline-none transition placeholder:text-[var(--soft)] focus:border-cyan-400"
-                      placeholder="Name"
-                      maxLength={80}
-                    />
-
-                    <label className="sr-only" htmlFor="contact-email">
-                      Your email
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      autoComplete="email"
-                      value={form.email}
-                      onChange={(event) =>
-                        setForm((current) => ({ ...current, email: event.target.value }))
-                      }
-                      className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)]/30 px-4 py-3 text-[var(--foreground)] outline-none transition placeholder:text-[var(--soft)] focus:border-cyan-400"
-                      placeholder="Email"
-                      maxLength={120}
-                    />
-                  </div>
-
-                  <label className="sr-only" htmlFor="contact-message">
-                    Your message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    value={form.message}
-                    onChange={(event) =>
-                      setForm((current) => ({ ...current, message: event.target.value }))
-                    }
-                    className="min-h-40 w-full rounded-xl border border-[var(--border)] bg-[var(--background)]/30 px-4 py-3 text-[var(--foreground)] outline-none transition placeholder:text-[var(--soft)] focus:border-cyan-400"
-                    placeholder="Message"
-                    maxLength={2000}
-                  />
-
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="inline-flex items-center gap-3 rounded-lg border border-[var(--border)] px-5 py-3 transition hover:border-cyan-400"
-                    >
-                      {isSubmitting ? "Sending..." : "Send"}
-                    </button>
-                  </div>
-
-                  <p
-                    aria-live="polite"
-                    className={
-                      status.type === "error"
-                        ? "text-sm text-rose-400"
-                        : status.type === "success"
-                          ? "text-sm text-emerald-400"
-                          : "sr-only"
-                    }
-                  >
-                    {status.message}
-                  </p>
-                </form>
-              </motion.div>
-            </>
-          ) : null}
-        </AnimatePresence>
-      </section>
-    </Reveal>
+                <p
+                  aria-live="polite"
+                  className={
+                    status.type === "error"
+                      ? "text-sm text-rose-400"
+                      : status.type === "success"
+                        ? "text-sm text-emerald-400"
+                        : "sr-only"
+                  }
+                >
+                  {status.message}
+                </p>
+              </form>
+            </motion.div>
+          </>
+        ) : null}
+      </AnimatePresence>
+    </section>
   );
 }
