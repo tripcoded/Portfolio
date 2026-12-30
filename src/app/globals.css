@@ -74,21 +74,16 @@ section[id] {
   box-shadow: 0 0 12px rgba(183, 148, 246, 0.45);
 }
 
-/* Subtle blinking kicker square */
+/* Static kicker square */
 .kicker-pixel {
   display: inline-block;
   width: 7px;
   height: 7px;
   border-radius: 1.5px;
   background: var(--highlight);
-  box-shadow: 0 0 10px rgba(228, 238, 56, 0.65);
-  animation: kicker-blink 1.7s steps(2, jump-none) infinite;
-}
-
-@keyframes kicker-blink {
-  50% {
-    opacity: 0.25;
-  }
+  box-shadow: none;
+  animation: none;
+  
 }
 
 /* Mouse-tracking spotlight hairline border + soft inner aurora glow */
