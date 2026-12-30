@@ -193,7 +193,8 @@ export default function Navbar() {
               <ThemeToggle />
               <a
                 href="/resume.pdf"
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-full bg-[var(--highlight)] px-4 py-1.5 text-sm font-semibold text-[#17151a] transition hover:brightness-95"
               >
                 Resume

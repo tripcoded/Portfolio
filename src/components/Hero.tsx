@@ -179,10 +179,11 @@ export default function Hero() {
 
                 <a
                   href="/resume.pdf"
-                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
-                  Download Resume
+                  View Resume
                 </a>
               </motion.div>
 
