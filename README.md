@@ -4,142 +4,128 @@
 
 > **Copyright © 2026 Tripcoded. All rights reserved.**
 >
-> This is a proprietary portfolio project. The content, concepts, visual design, branding, layout, copy, source code, and other original material in this repository belong to **Tripcoded**. Copying, reproducing, adapting, redistributing, republishing, or using any part of this project without prior written permission is strictly prohibited and is not permitted.
+> This is a proprietary portfolio project. The content, concepts, visual design, branding, layout, copy, source code, and other original material in this repository belong to **Tripcoded**. Copying, reproducing, adapting, redistributing, republishing, or using any part of this project without prior written permission is strictly prohibited.
 
-A modern, fully responsive portfolio website built with [Next.js](https://nextjs.org), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com/). It features smooth animations, dark/light theme support, and sections for projects, skills, experience, education, and certificates.
+A modern, fully responsive portfolio for **Om Abhishek Tripathi**, built with [Next.js](https://nextjs.org), [React](https://react.dev), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com). It includes smooth page transitions, reveal animations, system-aware theming, project showcases, open-source contributions, certificates, a contact form, and an interactive portfolio assistant.
 
 ## ✨ Features
 
-- **Responsive Design** - Optimized for all screen sizes and devices
-- **Dark/Light Theme** - Toggle between dark and light modes with persistent preferences
-- **Smooth Animations** - Page reveal and component reveal animations for polished UX
-- **Project Showcase** - Display your professional projects with descriptions
-- **Tech Stack Section** - Highlight your technical skills and technologies
-- **Education & Certificates** - Showcase your qualifications and achievements
-- **Contact Section** - Easy way for visitors to get in touch
-- **Performance Optimized** - Built with Next.js for fast load times and SEO
+- **Responsive design** — Optimized for mobile, tablet, and desktop screens
+- **Theme support** — Persistent light and dark themes with system preference awareness
+- **Motion-rich interface** — Page reveals, scroll animations, spotlight cards, and smooth scrolling
+- **Portfolio sections** — About, experience, technical skills, projects, open-source contributions, education, certificates, and contact
+- **Project showcases** — Live demo and source-code links with technology tags and preview images
+- **ARIA assistant** — Interactive chat prompts with optional ElevenLabs text-to-speech
+- **Contact API** — Server-side email delivery with Nodemailer and Gmail
+- **SEO ready** — Next.js metadata, sitemap, robots configuration, and favicon
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Next.js](https://nextjs.org) 15+ with App Router
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: Custom reveal animations
-- **Theme**: System-aware dark/light mode support
+- **Framework:** Next.js 16 with App Router
+- **UI:** React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Theme:** `next-themes`
+- **Email:** Nodemailer
+- **Voice:** ElevenLabs text-to-speech API
 
 ## 📁 Project Structure
 
-```
+```text
 src/
 ├── app/
-│   ├── globals.css          # Global styles
-│   ├── layout.tsx           # Root layout
-│   └── page.tsx             # Home page
-└── components/
-    ├── About.tsx            # About section
-    ├── Certificates.tsx     # Certificates showcase
-    ├── Contact.tsx          # Contact form/section
-    ├── education.tsx        # Education section
-    ├── Footer.tsx           # Footer component
-    ├── Hero.tsx             # Hero section
-    ├── Navbar.tsx           # Navigation bar
-    ├── PageReveal.tsx       # Page entrance animation
-    ├── Projects.tsx         # Projects showcase
-    ├── Reveal.tsx           # Component reveal animation
-    ├── TechStack.tsx        # Technical skills section
-    ├── Themeprovider.tsx    # Theme context provider
-    └── ThemeToggle.tsx      # Dark/light theme toggle
+│   ├── api/
+│   │   ├── contact/route.ts  # Gmail contact-form endpoint
+│   │   └── tts/route.ts      # ElevenLabs text-to-speech endpoint
+│   ├── globals.css           # Global styles and theme variables
+│   ├── layout.tsx            # Root layout and metadata
+│   └── page.tsx              # Portfolio page composition
+├── components/
+│   ├── AriaBot.tsx           # Interactive portfolio assistant
+│   ├── Contributions.tsx     # Open-source contribution section
+│   ├── Experience.tsx        # Professional experience
+│   ├── Projects.tsx          # Featured project cards
+│   └── ...                   # Shared sections and UI effects
+public/
+├── certificates/             # Certificate PDFs and images
+├── *.png                     # Project and profile assets
+├── robots.txt                # Search crawler rules
+└── sitemap.xml               # Search engine sitemap
+scripts/
+└── install.mjs               # Dependency installation helper
 ```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18.17+ or later
-- npm, yarn, pnpm, or bun
+- Node.js 20.9 or later
+- npm (recommended)
 
-### Installation & Development
+### Installation
 
-1. **Install dependencies**:
 ```bash
 npm install
-# or, if you prefer scripts
-npm run install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
 ```
 
-2. **Run the development server**:
+Create a local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Then run the development server:
+
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-3. **Open in browser**:
-Navigate to [http://localhost:3000](http://localhost:3000) to see your portfolio.
-
-The page will auto-update as you edit files. TypeScript provides type safety across your components.
+Open [http://localhost:3000](http://localhost:3000). Changes to source files update automatically.
 
 ### Environment Variables
 
-Create a `.env.local` file in the project root if you want the contact form to send emails:
+Configure `.env.local` for the contact form and portfolio voice assistant:
 
 ```env
 GMAIL_USER=yourgmail@gmail.com
 GMAIL_APP_PASSWORD=your-16-digit-app-password
 CONTACT_RECEIVER_EMAIL=yourgmail@gmail.com
+ELEVENLABS_API_KEY=your-elevenlabs-api-key
 ```
+
+- `GMAIL_USER` — Gmail account used to authenticate and send mail
+- `GMAIL_APP_PASSWORD` — Gmail app password, not the normal account password
+- `CONTACT_RECEIVER_EMAIL` — Optional; defaults to `GMAIL_USER`
+- `ELEVENLABS_API_KEY` — API key used by the ARIA text-to-speech endpoint
 
 ## 📦 Available Scripts
 
-- `npm run dev` - Start development server with hot reloading
-- `npm run build` - Build for production
-- `npm start` - Run production build
-- `npm run lint` - Run ESLint to check code quality
+- `npm run dev` — Start the development server
+- `npm run build` — Create an optimized production build
+- `npm start` — Serve the production build
+- `npm run lint` — Run ESLint
+- `npm run install` — Run the custom dependency installation helper
 
 ## 🎨 Customization
 
-### Adding Content
-
-1. **Edit Components**: Modify component files in `src/components/` to customize sections
-2. **Update Styles**: Use Tailwind CSS classes for styling
-3. **Add Images**: Place images in the `public/` directory
-4. **Add Certificates**: Upload certificate PDFs/images to `public/certificates/`
-
-### Theme Configuration
-
-The project uses Tailwind CSS for responsive design. Customize theme colors and styles in `tailwind.config.ts`.
+- Edit portfolio content in `src/components/`
+- Update global colors and theme variables in `src/app/globals.css`
+- Replace project and profile images in `public/`
+- Add certificate files under `public/certificates/`
+- Update title, description, favicon, robots, and sitemap settings in `src/app/layout.tsx` and `public/`
 
 ## 🚀 Deployment
 
 ### Deploy on Vercel (Recommended)
 
-The easiest way to deploy:
+1. Push the repository to GitHub
+2. Import the project into Vercel
+3. Add the environment variables under **Project Settings → Environment Variables**
+4. Deploy the project
 
-1. Push your code to a Git repository (GitHub, GitLab, etc.)
-2. Import the repository to [Vercel](https://vercel.com)
-3. Vercel will auto-detect Next.js and configure the build settings
-4. Your site will be live in minutes!
-
-Check [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more deployment options.
-
-## 📚 Learn More
-
-To learn more about the technologies used:
-
-- [Next.js Documentation](https://nextjs.org/docs) - Features and API
-- [Tailwind CSS](https://tailwindcss.com/docs) - Utility-first CSS
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/) - Type safety
-- [App Router Guide](https://nextjs.org/docs/app) - Next.js routing
+Check the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for other hosting providers.
 
 ## ⚠️ Copyright & Permissions
 
