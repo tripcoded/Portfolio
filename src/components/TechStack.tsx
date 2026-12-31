@@ -119,7 +119,7 @@ export default function TechStack() {
           <StrokeHeading lines={["TECH STACK"]} className="mb-4" />
 
           <ScrollTextReveal
-            text="Languages, frameworks, AI systems, and engineering practices aligned with my projects and resume."
+            text="Technologies, AI tools, frameworks, and engineering practices I use to build real-world projects and intelligent solutions."
             className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--muted)] md:text-lg"
             offset={["start 0.92", "end 0.7"]}
           />
