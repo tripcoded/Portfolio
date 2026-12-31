@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, ArrowDown } from "lucide-react";
+import { Github, Linkedin, ArrowDown, Download } from "lucide-react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import SpotlightCard from "@/components/SpotlightCard";
@@ -184,6 +184,20 @@ export default function Hero() {
                   className="rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   View Resume
+                </a>
+
+                <a
+                  href="/resume.pdf"
+                  download="Om-Abhishek-Tripathi-Resume.pdf"
+                  aria-label="Download resume"
+                  title="Download resume"
+                  className="-ml-1.5 flex h-10 w-10 items-center justify-center self-center text-[var(--muted)] transition hover:text-[var(--accent)]"
+                >
+                  <Download
+                    size={15}
+                    strokeWidth={1.8}
+                    className="transition-transform duration-300 hover:translate-y-0.5"
+                  />
                 </a>
               </motion.div>
 
