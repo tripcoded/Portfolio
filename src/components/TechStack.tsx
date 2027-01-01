@@ -63,7 +63,7 @@ const skillGroups: SkillGroup[] = [
     category: "AI / ML & RAG",
     summary: "Retrieval-augmented & LLM-powered intelligent pipelines",
     icon: BrainCircuit,
-    accent: "#e4ee38",
+    accent: "var(--highlight)",
     span: "lg:col-span-3",
     items: [
       "RAG",

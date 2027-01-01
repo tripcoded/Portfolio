@@ -80,7 +80,7 @@ export default function Education() {
               scaleY: prefersReduced ? 1 : spineScaleY,
               transformOrigin: "50% 0%",
             }}
-            className="absolute bottom-6 left-[17px] top-4 w-[1.5px] bg-gradient-to-b from-[#b794f6] via-[#d8cef8] to-[#e4ee38] shadow-[0_0_10px_rgba(216,206,248,0.45)] will-change-transform"
+            className="absolute bottom-6 left-[17px] top-4 w-[1.5px] bg-gradient-to-b from-[var(--accent)] via-[var(--accent-bright)] to-[var(--highlight)] shadow-[0_0_10px_var(--education-line-glow)] will-change-transform"
           />
 
           <div className="space-y-10">
@@ -101,7 +101,7 @@ export default function Education() {
                   <span
                     className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
                       item.current
-                        ? "border-[var(--highlight)] bg-[var(--background)] text-[var(--highlight)] shadow-[0_0_18px_rgba(228,238,56,0.28)]"
+                        ? "border-[var(--highlight)] bg-[var(--background)] text-[var(--highlight)] shadow-[0_0_18px_var(--highlight-current-glow-soft)]"
                         : "border-[var(--border)] bg-[var(--background)] text-[var(--muted)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent-bright)]"
                     }`}
                   >

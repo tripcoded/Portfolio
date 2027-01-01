@@ -159,7 +159,7 @@ export default function Experience() {
               scaleY: prefersReduced ? 1 : spineScaleY,
               transformOrigin: "50% 0%",
             }}
-            className="absolute bottom-8 left-[17px] top-4 w-[1.5px] bg-gradient-to-b from-[#b794f6] via-[#d8cef8] to-[#e4ee38] shadow-[0_0_12px_rgba(216,206,248,0.5)] will-change-transform"
+            className="absolute bottom-8 left-[17px] top-4 w-[1.5px] bg-gradient-to-b from-[var(--accent)] via-[var(--accent-bright)] to-[var(--highlight)] shadow-[0_0_12px_var(--experience-line-glow)] will-change-transform"
           />
 
           <div className="space-y-12">
@@ -191,7 +191,7 @@ export default function Experience() {
                         ease: [0.2, 0.9, 0.3, 1.4],
                       }}
                       className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${isCurrent
-                          ? "border-[var(--highlight)] bg-[var(--surface)] text-[var(--highlight)] shadow-[0_0_22px_rgba(228,238,56,0.32)]"
+                          ? "border-[var(--highlight)] bg-[var(--surface)] text-[var(--highlight)] shadow-[0_0_22px_var(--highlight-current-glow)]"
                           : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent-bright)] group-hover:shadow-[0_0_18px_rgba(183,148,246,0.28)]"
                         }`}
                     >

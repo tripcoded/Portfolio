@@ -114,10 +114,10 @@ export default function StrokeHeading({
             x2={viewBoxWidth}
             y2={viewBoxHeight}
           >
-            <stop offset="0%" stopColor="#d8cef8" />
-            <stop offset="32%" stopColor="#b794f6" />
+            <stop offset="0%" stopColor="var(--accent-bright)" />
+            <stop offset="32%" stopColor="var(--accent)" />
             <stop offset="65%" stopColor="#7dd3fc" />
-            <stop offset="100%" stopColor="#e4ee38" />
+            <stop offset="100%" stopColor="var(--highlight)" />
           </linearGradient>
 
           {/* Soft feathered radial mask centered on the spring-smoothed cursor */}

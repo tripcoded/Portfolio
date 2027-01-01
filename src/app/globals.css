@@ -1,22 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f5f0;
-  --foreground: #17151a;
-  --surface: #efeae1;
-  --surface-strong: #e4ded3;
-  --muted: #4c4752;
-  --soft: #6e6974;
-  --border: rgba(23, 21, 26, 0.14);
-  --line: rgba(23, 21, 26, 0.1);
-  --card: rgba(23, 21, 26, 0.04);
-  --card-elevated: rgba(255, 253, 249, 0.94);
-  --accent: #7c3aed;
-  --accent-bright: #6d28d9;
-  --highlight: #d9e622;
-  --accent-soft: rgba(124, 58, 237, 0.1);
-  --spot-color: rgba(124, 58, 237, 0.55);
-  --stroke-heading: #17151a;
+  --background: #ece9e2;
+  --foreground: #25232a;
+  --surface: #e3dfd6;
+  --surface-strong: #d8d3c9;
+  --muted: #56515b;
+  --soft: #625d67;
+  --border: rgba(37, 35, 42, 0.12);
+  --line: rgba(37, 35, 42, 0.08);
+  --card: rgba(37, 35, 42, 0.035);
+  --card-elevated: #f0eee8;
+  --accent: #6e50a0;
+  --accent-bright: #59407f;
+  --highlight: #c5ca83;
+  --accent-soft: rgba(110, 80, 160, 0.08);
+  --spot-color: rgba(110, 80, 160, 0.32);
+  --highlight-glow: rgba(197, 202, 131, 0.18);
+  --highlight-current-glow: rgba(197, 202, 131, 0.18);
+  --highlight-current-glow-soft: rgba(197, 202, 131, 0.14);
+  --highlight-soft: rgba(197, 202, 131, 0.04);
+  --accent-spot-glow: rgba(110, 80, 160, 0.06);
+  --experience-line-glow: rgba(110, 80, 160, 0.18);
+  --education-line-glow: rgba(110, 80, 160, 0.16);
+  --stroke-heading: #25232a;
 }
 
 @theme inline {
@@ -42,6 +49,13 @@
   --highlight: #e4ee38;
   --accent-soft: rgba(183, 148, 246, 0.12);
   --spot-color: rgba(216, 206, 248, 0.7);
+  --highlight-glow: rgba(228, 238, 56, 0.35);
+  --highlight-current-glow: rgba(228, 238, 56, 0.32);
+  --highlight-current-glow-soft: rgba(228, 238, 56, 0.28);
+  --highlight-soft: rgba(228, 238, 56, 0.04);
+  --accent-spot-glow: rgba(183, 148, 246, 0.13);
+  --experience-line-glow: rgba(216, 206, 248, 0.5);
+  --education-line-glow: rgba(216, 206, 248, 0.45);
   --stroke-heading: #eee9df;
 }
 
@@ -70,7 +84,7 @@ section[id] {
   z-index: 60;
   transform-origin: 0% 50%;
   pointer-events: none;
-  background: linear-gradient(90deg, #b794f6, #d8cef8, #e4ee38);
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright), var(--highlight));
 }
 
 /* Static kicker square */
@@ -103,7 +117,7 @@ section[id] {
   background: radial-gradient(
     280px circle at var(--mx, 50%) var(--my, 50%),
     var(--spot-color),
-    rgba(228, 238, 56, 0.35) 35%,
+    var(--highlight-glow) 35%,
     transparent 65%
   );
   -webkit-mask:
@@ -127,8 +141,8 @@ section[id] {
   transition: opacity 320ms ease;
   background: radial-gradient(
     360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(183, 148, 246, 0.13),
-    rgba(228, 238, 56, 0.04) 42%,
+    var(--accent-spot-glow),
+    var(--highlight-soft) 42%,
     transparent 70%
   );
   z-index: 0;
