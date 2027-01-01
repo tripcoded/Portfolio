@@ -26,7 +26,7 @@ const experiences: ExperienceItem[] = [
   {
     role: "Technical Head",
     organization: "IET TechSphere",
-    period: "2027 — Present",
+    period: "December 2026 — Present",
     location: "IET Gorakhpur",
     icon: "sparkles",
     highlights: [
@@ -38,7 +38,7 @@ const experiences: ExperienceItem[] = [
   {
     role: "Technical Coordinator",
     organization: "IET TechSphere",
-    period: "2026 — 2027",
+    period: "March 2026 — December 2026",
     location: "IET Gorakhpur",
     icon: "sparkles",
     highlights: [
@@ -50,7 +50,7 @@ const experiences: ExperienceItem[] = [
   {
     role: "Web Development Internship",
     organization: "InAmigos",
-    period: "May 2026",
+    period: "May 2026 — June 2026",
     location: "Remote",
     icon: "briefcase",
     highlights: [
