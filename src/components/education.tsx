@@ -12,16 +12,20 @@ const education = [
     year: "2024 — 2028",
     title: "B.Tech in Information Technology",
     place: "IET Gorakhpur (DDU University)",
+    Grade: "CGPA: 8.26/10",
     current: true,
+
   },
   {
     year: "2022 — 2023",
     title: "Class 12 – Science",
+    Grade: "Percentage: 85.4%",
     place: "Senior Secondary Education",
   },
   {
     year: "2020 — 2021",
     title: "Class 10",
+    Grade: "Percentage: 84%",
     place: "Secondary Education",
   },
 ];
@@ -129,6 +133,9 @@ export default function Education() {
 
                   <p className="mt-1 text-sm text-[var(--muted)]">
                     {item.place}
+                  </p>
+                  <p className="mt-1 text-sm text-[var(--muted)]">
+                    {item.Grade}
                   </p>
                 </div>
               </motion.div>
