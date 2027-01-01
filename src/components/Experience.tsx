@@ -24,16 +24,28 @@ type ExperienceItem = {
 // explicitly with `current: true` or `current: false`.
 const experiences: ExperienceItem[] = [
   {
-    role: "Technical Coordinator",
+    role: "Technical Head",
     organization: "IET TechSphere",
-    period: "2026 — Present",
+    period: "2027 — Present",
     location: "IET Gorakhpur",
     icon: "sparkles",
     highlights: [
-      "Coordinate technical initiatives for the college's technical community and support student-led technical activities.",
-      "Help with planning, collaboration, and execution across projects, events, and team workflows.",
+      "Lead technical initiatives and oversee the technical work and activities of the IET TechSphere community.",
+      "Manage and guide a team of 6–7 members, coordinating responsibilities and execution across technical projects and activities.",
     ],
-    tags: ["Leadership", "Technical Team", "Coordination"],
+    tags: ["Technical Leadership", "Team Management", "Technical Operations"],
+  },
+  {
+    role: "Technical Coordinator",
+    organization: "IET TechSphere",
+    period: "2026 — 2027",
+    location: "IET Gorakhpur",
+    icon: "sparkles",
+    highlights: [
+      "Coordinated technical initiatives for the college's technical community and supported student-led technical activities.",
+      "Helped plan and coordinate projects, events, and team workflows.",
+    ],
+    tags: ["Technical Team", "Coordination", "Community"],
   },
   {
     role: "Web Development Internship",
