@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 /**
  * Silky, jitter-free inertial smooth scrolling (Lenis-inspired damped glide)
@@ -20,6 +20,7 @@ export default function SmoothScroll() {
     damping: 32,
     restDelta: 0.001,
   });
+  const opacity = useTransform(scaleX, [0, 0.003], [0, 1]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -272,7 +273,7 @@ export default function SmoothScroll() {
     <motion.div
       aria-hidden="true"
       className="scroll-progress"
-      style={{ scaleX }}
+      style={{ scaleX, opacity }}
     />
   );
 }
